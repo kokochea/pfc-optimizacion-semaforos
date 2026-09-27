@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-09-27 12:49:23.076232 by Eclipse SUMO tileGet.py v1.27.1
+<configuration>
+    <tiles value="10"/>
+    <net value="osm.net.xml"/>
+    <key value="AIzaSyCLKGb9FklVEjshbxza-GGbU_Pl5io1ywU"/>
+    <url value="google"/>
+    <max-zoom value="20"/>
+</configuration>
+-->
+
+<viewsettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/viewsettings_file.xsd">
+    <decal file="tile0.png" centerX="1024.733" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile1.png" centerX="1069.959" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile2.png" centerX="1115.185" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile3.png" centerX="1160.411" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile4.png" centerX="1205.6370000000002" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile5.png" centerX="1250.863" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile6.png" centerX="1296.0890000000002" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile7.png" centerX="1341.315" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile8.png" centerX="1386.5410000000002" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+    <decal file="tile9.png" centerX="1431.767" centerY="626.63" width="45.22600000000001" height="348.96000000000004" layer="0"/>
+</viewsettings>
