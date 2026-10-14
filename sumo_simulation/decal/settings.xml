@@ -4,7 +4,7 @@
 <configuration>
     <tiles value="10"/>
     <net value="osm.net.xml"/>
-    <key value="AIzaSyCLKGb9FklVEjshbxza-GGbU_Pl5io1ywU"/>
+    <key value="REDACTED"/>
     <url value="google"/>
     <max-zoom value="20"/>
 </configuration>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Verificacion visual de maniobras: un auto por maniobra, sale uno cada 12 s.
+     Uso: sumo-gui -n osm.net.xml -a plans/plan5_ciemsa.add.xml -r verificar_maniobras.rou.xml -->
+<routes>
+    <vType id="ver" length="4.8" maxSpeed="13.9" guiShape="passenger"/>
+    <vehicle id="M01_O_a_N" type="ver" depart="0" color="255,0,0" departLane="best"><route edges="E1 E0"/></vehicle>
+    <vehicle id="M02_O_a_E" type="ver" depart="12" color="255,128,0" departLane="best"><route edges="E1 WE_end"/></vehicle>
+    <vehicle id="M03_O_a_S" type="ver" depart="24" color="255,255,0" departLane="best"><route edges="E1 NS_mid NS_end"/></vehicle>
+    <vehicle id="M04_E_a_S" type="ver" depart="36" color="0,200,0" departLane="best"><route edges="EW_start NS_mid NS_end"/></vehicle>
+    <vehicle id="M05_E_a_O" type="ver" depart="48" color="0,255,255" departLane="best"><route edges="EW_start EW_mid EW_end"/></vehicle>
+    <vehicle id="M06_E_a_N" type="ver" depart="60" color="0,0,255" departLane="best"><route edges="EW_start E0"/></vehicle>
+    <vehicle id="M07_N_a_E" type="ver" depart="72" color="160,0,255" departLane="best"><route edges="-E0 WE_end"/></vehicle>
+    <vehicle id="M08_N_a_S" type="ver" depart="84" color="255,0,255" departLane="best"><route edges="-E0 NS_mid NS_end"/></vehicle>
+    <vehicle id="M09_N_a_O" type="ver" depart="96" color="255,255,255" departLane="best"><route edges="-E0 EW_mid EW_end"/></vehicle>
+    <vehicle id="M10_S_a_O" type="ver" depart="108" color="128,64,0" departLane="best"><route edges="SN_start SN_mid EW_mid EW_end"/></vehicle>
+    <vehicle id="M11_S_a_N" type="ver" depart="120" color="0,128,128" departLane="best"><route edges="SN_start SN_mid E0"/></vehicle>
+    <vehicle id="M12_S_a_E" type="ver" depart="132" color="128,128,128" departLane="best"><route edges="SN_start SN_mid WE_end"/></vehicle>
+</routes>

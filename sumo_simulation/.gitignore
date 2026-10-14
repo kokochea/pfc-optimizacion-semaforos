@@ -14,3 +14,9 @@ data/videos/
 # Salidas temporales de simulación SUMO
 *.sumocfg.user
 sim_output/
+
+# Datos del sponsor (CIEMSA): no se versionan, ver README.md
+Conteo*.xlsx
+
+# Respaldo temporal de la red previa a la edicion en netedit (esta en el historial, commit 5f87586)
+osm.net.antes-de-netedit.xml

@@ -1,0 +1,20 @@
+<!-- Plan semaforico CIEMSA (RIB_Horneros, 25 senales, 16 fases) rescatado de 5f87586.
+     NO aplica directo a la red actual: linkIndex/cantidad de conexiones cambiaron (19 controladas). Ver docs. -->
+    <tlLogic id="RIB_Horneros" type="actuated" programID="4" offset="0">
+        <phase duration="33" state="rrrrGGGGGrrrrrrrGGGGGrrrr" minDur="20" maxDur="50" name="Recto Ruta + Peatonal (Fase 1)"/>
+        <phase duration="4"  state="rrrryyyyyrrrrrrryyyyyrrrr" minDur="4" maxDur="4" name="Amarillo (Fase 1)"/>
+        <phase duration="5"  state="rrrrrrrrrrrrrrrrrrrrrrrrr" minDur="5" maxDur="5" name="Rojo (Fase 1 &gt; 2)"/>
+        <phase duration="12" state="GrrrrrrrrGGGrrrrrrrrrGGGG" minDur="9" maxDur="15" name="Giros Ruta + Giros Horneros (Fase 2)"/>
+        <phase duration="3"  state="GrrrrrrrrGyyrrrrrrrrrGGGG" minDur="3" maxDur="3" name="Giros Ruta + Giros Horneros (Fase 2) (Parte A)"/>
+        <phase duration="6"  state="GrrrrrrrrGrrrrrrrrrrrGGGG" minDur="1" maxDur="6" name="Giros Ruta + Giros Horneros (Fase 2) (Parte A)"/>
+        <phase duration="3"  state="Grrrrrrrryrrrrrrrrrrryyyy" minDur="3" maxDur="3" name="Amarillo (Fase 2)"/>
+        <phase duration="4"  state="Grrrrrrrrrrrrrrrrrrrrrrrr" minDur="4" maxDur="4" name="Rojo (Fase 2 &gt; 3)"/>
+        <phase duration="10" state="GGGGrrrrrrrrrrrrrrrrrrrrr" minDur="9" maxDur="15" name="Recto N-S Horneros + Peatonal O (Fase 3)"/>
+        <phase duration="3"  state="yGGGrrrrrrrrrrrrrrrrrrrrr" minDur="3" maxDur="3" name="Recto N-S Horneros + Peatonal O (Fase 3) (Parte A)"/>
+        <phase duration="6"  state="rGGGrrrrrrrrrrrrrrrrrrrrr" minDur="1" maxDur="15" name="Recto N-S Horneros + Peatonal O (Fase 3) (Parte B)"/>
+        <phase duration="4"  state="ryyyrrrrrrrrrrrrrrrrrrrrr" minDur="4" maxDur="4" name="Amarillo (Fase 3)"/>
+        <phase duration="5"  state="rrrrrrrrrrrrrrrrrrrrrrrrr" minDur="5" maxDur="5" name="Rojo (Fase 3 &gt; 4)"/>
+        <phase duration="15" state="rrrrrrrrrrGGGGGGrrrrrrrrr" minDur="10" maxDur="21" name="Recto S-N Horneros + Peatonal E (Fase 4)"/>
+        <phase duration="4"  state="rrrrrrrrrryyyyyyrrrrrrrrr" minDur="4" maxDur="4" name="Amarillo (Fase 4)"/>
+        <phase duration="5"  state="rrrrrrrrrrrrrrrrrrrrrrrrr" minDur="5" maxDur="5" name="Rojo (Fase 4 &gt; 1)"/>
+    </tlLogic>
