@@ -18,9 +18,19 @@ def generate_route_file():
         )
 
 
-def spawn_cars(lane_key: str, car_number: int, vtype: str = "car"):
+def spawn_cars(
+    lane_key: str,
+    car_number: int,
+    cars_per_hour: float = 360.0,
+    vtype: str = "car",
+):
     """
-    Spawns `car_number` vehicles routed from start edge through to end edge.
+    Spawns `car_number` vehicles at a flow rate of `cars_per_hour`.
+    
+    :param lane_key: Direction key matching start and end edge naming convention.
+    :param car_number: Total number of cars to spawn.
+    :param cars_per_hour: Flow rate in vehicles per hour (e.g., 360 = 1 car every 10s).
+    :param vtype: Vehicle type identifier registered in SUMO.
     """
     global _spawn_counter
 
@@ -31,24 +41,33 @@ def spawn_cars(lane_key: str, car_number: int, vtype: str = "car"):
     # Verify both edges exist in the loaded network
     existing_edges = traci.edge.getIDList()
     if start_edge not in existing_edges or end_edge not in existing_edges:
-        print(f"Error: Edges for '{lane_key}' ({start_edge} -> {end_edge}) not found in network!")
+        print(
+            f"Error: Edges for '{lane_key}' ({start_edge} -> {end_edge}) not found in network!"
+        )
         return
 
-    # Pass BOTH start and end edges so cars cross the junction to the next road
+    # Create route connecting start and end edges
     if route_id not in traci.route.getIDList():
         traci.route.add(route_id, [start_edge, end_edge])
 
-    for _ in range(car_number):
+    # Calculate departure interval in seconds
+    interval = 3600.0 / cars_per_hour
+    start_sim_time = traci.simulation.getTime()
+
+    for i in range(car_number):
         veh_id = f"veh_{_spawn_counter}"
         _spawn_counter += 1
+
+        # Schedule departure time for each car
+        depart_time = start_sim_time + (i * interval)
 
         traci.vehicle.add(
             vehID=veh_id,
             routeID=route_id,
             typeID=vtype,
-            depart="now",
+            depart=f"{depart_time:.2f}",
             departPos="last",
-            departSpeed="0",
+            departSpeed="max",
         )
 
 
@@ -75,9 +94,12 @@ def run_simulation(gui=True, step_delay=0.15):
 
     traci.start(sumo_cmd)
 
-    # Spawn 15 cars across all target directions
+    # Example: Spawn 15 cars on each lane at a rate of 600 vehicles/hour (1 car every 6 seconds)
+    flow_rate_per_hour = 600.0
     for lane_key in ROAD_NAMES:
-        spawn_cars(lane_key, 15, vtype="car")
+        spawn_cars(
+            lane_key, car_number=15, cars_per_hour=flow_rate_per_hour, vtype="car"
+        )
 
     step = 0
     try:

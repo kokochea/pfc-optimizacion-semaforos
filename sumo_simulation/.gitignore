@@ -3,6 +3,7 @@ venv/
 .env
 __pycache__/
 *.pyc
+apuntes.txt
 
 # Archivos de video y datos pesados (Computer Vision)
 *.mp4
