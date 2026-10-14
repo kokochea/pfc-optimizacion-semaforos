@@ -7,4 +7,5 @@ __pycache__/
 *.mov
 data/videos/
 *.sumocfg.user
-sim_output/
+sim_output/*
+!sim_output/.gitkeep

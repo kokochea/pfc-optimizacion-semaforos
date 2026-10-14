@@ -13,7 +13,8 @@ data/videos/
 
 # Salidas temporales de simulación SUMO
 *.sumocfg.user
-sim_output/
+sim_output/*
+!sim_output/.gitkeep
 
 # Datos del sponsor (CIEMSA): no se versionan, ver README.md
 Conteo*.xlsx
