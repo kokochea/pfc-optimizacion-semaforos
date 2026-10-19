@@ -1,0 +1,47 @@
+import { formatCell, getColumns, isNumeric, labelFor } from "../lib/tableUtils";
+
+// `rows` are the rows to show. `allRows` are all loaded rows, so the
+// columns stay the same when you switch days.
+export default function DataTable({ rows, allRows }) {
+  const columns = getColumns(allRows);
+
+  return (
+    <div className="max-h-[380px] overflow-auto rounded-xl border border-zinc-200">
+      <table className="w-full border-collapse text-sm tabular-nums">
+        <thead>
+          <tr>
+            {columns.map((key) => (
+              <th
+                key={key}
+                className={`sticky top-0 z-10 whitespace-nowrap border-b border-zinc-200 bg-zinc-50 px-4 py-2.5 font-semibold text-zinc-600 ${
+                  isNumeric(allRows, key) ? "text-right" : "text-left"
+                }`}
+              >
+                {labelFor(key)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr
+              key={row.id ?? i}
+              className="border-b border-zinc-100 transition-colors last:border-b-0 even:bg-zinc-50/70 hover:bg-amber-50"
+            >
+              {columns.map((key) => (
+                <td
+                  key={key}
+                  className={`whitespace-nowrap px-4 py-2.5 ${
+                    isNumeric(allRows, key) ? "text-right" : "text-left"
+                  }`}
+                >
+                  {formatCell(key, row[key])}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
