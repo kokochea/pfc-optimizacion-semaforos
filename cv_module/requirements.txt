@@ -1,0 +1,20 @@
+# cv_module - dependencias (Python 3.12-3.14)
+#
+# Instalar en este orden dentro de un venv (ver README.md):
+#   1) PyTorch solo CPU (sin GPU, evita ~3 GB de CUDA):
+#        pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   2) este archivo:
+#        pip install -r requirements.txt
+#   3) ultralytics arrastra "opencv-python" (con GUI), que choca con la variante headless y
+#      deja a OpenCV sin poder abrir videos. Dejar SOLO headless:
+#        pip uninstall -y opencv-python && pip install --force-reinstall opencv-python-headless
+ultralytics>=8.2.0
+supervision>=0.21.0
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+openpyxl>=3.1.0
+scipy>=1.11
+# Re-identificacion (BoxMOT): su ultima version compatible con Python 3.14 fija numpy==1.26, que no
+# compila. Instalarla aparte y sin dependencias (ver README.md):
+#   pip install --no-deps boxmot==12.0.2
+#   pip install filterpy ftfy gdown gitpython lapx loguru pandas pyyaml regex scikit-learn yacs

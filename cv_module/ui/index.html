@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aforo por CV</title>
+<style>
+  :root { --bg:#0f1318; --panel:#171d25; --line:#2a3340; --fg:#e6edf3; --mut:#8b98a8; --acc:#3fb6ff; --ok:#3ddc84; --warn:#ffb84d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui,sans-serif; }
+  header { display:flex; gap:16px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  nav button { background:none; border:0; color:var(--mut); padding:8px 14px; cursor:pointer; font:inherit; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--fg); border-color:var(--acc); }
+  main { padding:16px; display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; }
+  @media (max-width:1100px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .panel h2 { font-size:13px; margin:0 0 8px; color:var(--mut); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  button.btn, select, input[type=number], input[type=text] { background:#222b36; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; }
+  button.btn { cursor:pointer; } button.btn:hover { border-color:var(--acc); }
+  button.primary { background:var(--acc); color:#04121d; border-color:var(--acc); font-weight:600; }
+  input[type=number] { width:80px; } input[type=text] { width:100%; }
+  .stage { position:relative; background:#000; border-radius:6px; overflow:hidden; line-height:0; }
+  .stage img, .stage canvas { width:100%; height:auto; display:block; }
+  table { width:100%; border-collapse:collapse; } th, td { padding:4px 6px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; } th { color:var(--mut); font-weight:500; font-size:12px; }
+  .total td { font-weight:700; border-top:2px solid var(--line); }
+  .mut { color:var(--mut); } .ok { color:var(--ok); }
+  .events { max-height:230px; overflow:auto; font-size:12px; } .events div { padding:2px 0; border-bottom:1px solid var(--line); }
+  .zrow { display:grid; grid-template-columns:18px 28px 1fr auto; gap:6px; align-items:center; margin:4px 0; }
+  .sw { width:14px; height:14px; border-radius:3px; display:inline-block; }
+  .hide { display:none; } label.chk { display:inline-flex; gap:4px; align-items:center; color:var(--mut); }
+  .hint { color:var(--mut); font-size:12px; margin:6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aforo por visión computacional</h1>
+  <nav><button id="tab-live" class="on">Video en vivo</button><button id="tab-edit">Editar zonas y maniobras</button></nav>
+  <span id="status" class="mut" style="margin-left:auto"></span>
+</header>
+
+<!-- ================= EN VIVO ================= -->
+<main id="view-live">
+  <div>
+    <div class="panel">
+      <div class="stage"><img id="stream" alt="video"></div>
+      <div class="row">
+        <button class="btn primary" id="play">▶ Reproducir</button>
+        <button class="btn" id="pause">⏸ Pausa</button>
+        <button class="btn" id="restart">⟲ Reiniciar</button>
+        <span class="mut">desde</span><input type="number" id="t0" value="0" min="0" step="10"> s
+        <span class="mut">hasta</span><input type="number" id="t1" placeholder="fin" min="0" step="10"> s
+        <span class="mut">velocidad</span>
+        <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="0">Máxima</option></select>
+      </div>
+      <div class="row">
+        <label class="chk"><input type="checkbox" data-ov="paths" checked> curvas</label>
+        <label class="chk"><input type="checkbox" data-ov="zones" checked> zonas</label>
+        <label class="chk"><input type="checkbox" data-ov="boxes" checked> cajas</label>
+        <label class="chk"><input type="checkbox" data-ov="ids" checked> etiquetas</label>
+        <label class="chk"><input type="checkbox" data-ov="trails" checked> trayectorias</label>
+        <label class="chk"><input type="checkbox" data-ov="roi" checked> máscara ROI</label>
+      </div>
+      <div class="hint">Etiqueta: <b>#id clase</b> · <b>~n</b> = veces que se reconectó la trayectoria tras perderla · <b>Mx</b> = maniobra contada. Con el método por curvas, el auto se cuenta al llegar al tramo final de su curva; la maniobra la decide toda su trayectoria.</div>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Conteo por maniobra</h2>
+      <table id="counts"><thead><tr><th>Maniobra</th><th>auto</th><th>moto</th><th>bus</th><th>camión</th><th>Total</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>Seguimiento</h2>
+      <table id="stats"><tbody></tbody></table>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>Últimos eventos</h2>
+      <div class="events" id="events"></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= EDITOR ================= -->
+<main id="view-edit" class="hide">
+  <div>
+    <div class="panel">
+      <div class="stage"><canvas id="cv"></canvas></div>
+      <div class="row">
+        <span class="mut">Fotograma en</span><input type="number" id="ft" value="120" min="0" step="10"> s
+        <button class="btn" id="loadf">Cargar</button>
+        <span class="mut" style="margin-left:12px">Dibujar sobre:</span>
+        <b id="sel">—</b>
+        <button class="btn" id="drawpoly">Polígono</button>
+        <button class="btn" id="drawrect">Rectángulo</button>
+        <button class="btn" id="undo">Deshacer punto</button>
+      </div>
+      <div class="hint" id="hint">Elegí una zona de la lista (o la máscara ROI), luego «Polígono» (clic por vértice, doble clic para cerrar) o «Rectángulo» (dos clics).</div>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Zonas</h2>
+      <div id="zones"></div>
+      <div class="row"><button class="btn" id="addzone">+ Zona</button></div>
+      <div class="hint"><b>ROI</b>: se ignoran las detecciones fuera de esta máscara (p. ej. la parte lejana).</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>Maniobras</h2>
+      <div class="hint">✎ dibuja la <b>curva modelo</b> (método principal). Entrada/salida solo se usan con el método por zonas.</div>
+      <div id="mans"></div>
+      <div class="row"><button class="btn" id="addman">+ Maniobra</button></div>
+    </div>
+    <div class="row"><button class="btn primary" id="save">Guardar y aplicar</button><span id="saved" class="ok"></span></div>
+    <div class="hint">Al guardar, volvé a «Video en vivo» y pulsá ⟲ Reiniciar para recontar con la nueva configuración.</div>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = (p, body) => fetch('/api/' + p, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {}).then(r => r.json());
+const COLORS = ['#00c8ff','#0078ff','#00dc00','#ff0000','#00ffff','#ff8000','#ff00ff','#00c8c8','#78ff78','#ffa0c8'].map(c => c);
+const CLS = ['auto','moto','bus','camion'];
+let cfg = null, W = 800, H = 410, bg = new Image();
+
+/* ---------- pestañas ---------- */
+function tab(name) {
+  ['live','edit'].forEach(n => { $('#view-' + n).classList.toggle('hide', n !== name); $('#tab-' + n).classList.toggle('on', n === name); });
+  if (name === 'edit') loadFrame();
+}
+$('#tab-live').onclick = () => tab('live'); $('#tab-edit').onclick = () => tab('edit');
+
+/* ---------- en vivo ---------- */
+$('#stream').src = '/api/stream';
+$('#play').onclick = () => api('control', {action:'play', speed:+$('#speed').value});
+$('#pause').onclick = () => api('control', {action:'pause'});
+$('#restart').onclick = () => api('control', {action:'restart', t:+$('#t0').value || 0, end:$('#t1').value, speed:+$('#speed').value});
+$('#speed').onchange = () => api('control', {speed:+$('#speed').value});
+document.querySelectorAll('[data-ov]').forEach(c => c.onchange = () => api('control', {overlays:{[c.dataset.ov]:c.checked}}));
+
+async function poll() {
+  try {
+    const s = await api('state');
+    W = s.ancho; H = s.alto;
+    $('#status').textContent = (s.terminado ? 'Terminado · ' : s.playing ? 'Procesando · ' : 'En pausa · ') + `t=${s.t}s / ${s.duracion}s · ${s.fps_proc} fps`;
+    const tb = $('#counts tbody'); tb.innerHTML = ''; const tot = {auto:0,moto:0,bus:0,camion:0,all:0};
+    for (const [n, m] of Object.entries(s.maniobras)) {
+      const c = m.clases; CLS.forEach(k => tot[k] += c[k] || 0); tot.all += m.total;
+      tb.insertAdjacentHTML('beforeend', `<tr title="${m.nombre}"><td>M${n} <span class="mut">${m.de}→${m.a}</span></td>${CLS.map(k => `<td>${c[k] || 0}</td>`).join('')}<td><b>${m.total}</b></td></tr>`);
+    }
+    tb.insertAdjacentHTML('beforeend', `<tr class="total"><td>Total</td>${CLS.map(k => `<td>${tot[k]}</td>`).join('')}<td>${tot.all}</td></tr>`);
+    $('#stats tbody').innerHTML = [['Método de conteo', s.metodo === 'paths' ? 'curvas modelo' : 'zonas'], ['Vehículos en pantalla', s.activos], ['Trayectorias (tras costura)', s.tracks], ['IDs crudos del tracker', s.ids_tracker], ['Reconexiones (costura)', s.cosidos], ['Saltos imposibles cortados', s.cortes], ['Sin asignar a ninguna curva', s.sin_asignar], ['Ambiguos (2 curvas parecidas)', s.ambiguos], ['Uniones retrospectivas (fragmentos recuperados)', s.uniones], ['No llegaron a la salida (no contados)', s.sin_salida]]
+      .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+    $('#events').innerHTML = s.eventos.map(e => `<div>t=${e.t}s · <b>M${e.maniobra}</b> · ${e.clase} · #${e.id}${e.cosido ? ' <span class="mut">(~' + e.cosido + ')</span>' : ''}</div>`).join('') || '<span class="mut">Sin eventos todavía.</span>';
+  } catch (e) { $('#status').textContent = 'Sin conexión con el servidor'; }
+  setTimeout(poll, 500);
+}
+poll();
+
+/* ---------- editor ---------- */
+let sel = null, mode = null, pts = [], rectStart = null, pathFor = null;
+const PCOL = ['#ffff00','#ff00ff','#00ff00','#0080ff','#ff8000','#ffffff'];
+const cv = $('#cv'), g = cv.getContext('2d');
+function loadFrame() {
+  api('config').then(c => { cfg = c; if (!cfg.zones) cfg.zones = {}; if (!cfg.maneuvers) cfg.maneuvers = {}; renderLists(); });
+  bg = new Image(); bg.onload = () => { cv.width = bg.width; cv.height = bg.height; draw(); }; bg.src = '/api/frame?t=' + $('#ft').value + '&_=' + Date.now();
+}
+$('#loadf').onclick = loadFrame;
+const zoneNames = () => Object.keys(cfg.zones);
+const colorOf = n => n === 'ROI' ? '#ffffff' : COLORS[zoneNames().indexOf(n) % COLORS.length];
+
+function poly(points, color, fill, label) {
+  if (!points || points.length < 2) return;
+  g.beginPath(); points.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+  if (fill) { g.globalAlpha = .28; g.fillStyle = color; g.fill(); g.globalAlpha = 1; }
+  g.lineWidth = 2; g.strokeStyle = color; g.stroke();
+  if (label) { g.fillStyle = color; g.font = 'bold 16px system-ui'; g.fillText(label, Math.min(...points.map(p => p[0])) + 5, Math.min(...points.map(p => p[1])) + 18); }
+}
+function path(p, color, label, hl) {
+  if (!p || p.length < 2) return;
+  g.lineWidth = hl ? 5 : 3; g.strokeStyle = color; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+  const [a, b] = [p[p.length - 2], p[p.length - 1]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  g.fillStyle = color; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[0] - 14 * Math.cos(ang - .4), b[1] - 14 * Math.sin(ang - .4)); g.lineTo(b[0] - 14 * Math.cos(ang + .4), b[1] - 14 * Math.sin(ang + .4)); g.fill();
+  p.forEach(q => g.fillRect(q[0] - 2, q[1] - 2, 4, 4));
+  g.font = 'bold 15px system-ui'; g.fillText(label, p[0][0] + 6, p[0][1] - 6);
+}
+function draw() {
+  if (!cfg) return;
+  g.clearRect(0, 0, cv.width, cv.height); g.drawImage(bg, 0, 0);
+  if (cfg.roi) poly(cfg.roi, '#ffffff', false, 'ROI');
+  zoneNames().forEach(n => poly(cfg.zones[n].polygon, colorOf(n), true, n));
+  Object.keys(cfg.maneuvers).sort((a, b) => a - b).forEach((k, i) => path(cfg.maneuvers[k].path, PCOL[i % PCOL.length], 'M' + k, k === pathFor));
+  if (pts.length) { g.strokeStyle = '#ffd400'; g.fillStyle = '#ffd400'; g.lineWidth = 2; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); pts.forEach(p => g.fillRect(p[0] - 3, p[1] - 3, 6, 6)); }
+}
+function pos(e) { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * cv.width / r.width), Math.round((e.clientY - r.top) * cv.height / r.height)]; }
+function commitPath(points) { cfg.maneuvers[pathFor].path = points; pts = []; mode = null; $('#hint').textContent = 'Curva de M' + pathFor + ' lista. Guardá para aplicar.'; draw(); }
+function commit(points) { if (sel === 'ROI') cfg.roi = points; else cfg.zones[sel].polygon = points; pts = []; mode = null; rectStart = null; $('#hint').textContent = 'Listo. Guardá para aplicar.'; draw(); }
+cv.onclick = e => {
+  if (mode === 'path') { pts.push(pos(e)); draw(); return; }
+  if (!mode || !sel) return; const p = pos(e);
+  if (mode === 'rect') { if (!rectStart) { rectStart = p; pts = [p]; } else { const [x0, y0] = rectStart, [x1, y1] = p; commit([[Math.min(x0, x1), Math.min(y0, y1)], [Math.max(x0, x1), Math.min(y0, y1)], [Math.max(x0, x1), Math.max(y0, y1)], [Math.min(x0, x1), Math.max(y0, y1)]]); } }
+  else pts.push(p);
+  draw();
+};
+cv.ondblclick = e => {
+  if (mode === 'poly' && pts.length >= 3) { pts.pop(); commit(pts.slice()); }
+  if (mode === 'path' && pts.length >= 3) { pts.pop(); commitPath(pts.slice()); }
+};
+window.drawPath = k => { pathFor = k; mode = 'path'; pts = []; $('#sel').textContent = 'curva M' + k; $('#hint').textContent = 'Curva de M' + k + ': clic a lo largo del centro del carril, DESDE la entrada HASTA la salida (el sentido importa). Doble clic para terminar.'; draw(); };
+cv.onmousemove = e => { if (mode === 'rect' && rectStart) { const [x1, y1] = pos(e), [x0, y0] = rectStart; pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; draw(); } };
+$('#drawpoly').onclick = () => { if (!sel) return alert('Elegí primero una zona'); mode = 'poly'; pts = []; $('#hint').textContent = 'Clic para cada vértice; doble clic para cerrar.'; };
+$('#drawrect').onclick = () => { if (!sel) return alert('Elegí primero una zona'); mode = 'rect'; pts = []; rectStart = null; $('#hint').textContent = 'Clic en una esquina y luego en la opuesta.'; };
+$('#undo').onclick = () => { pts.pop(); draw(); };
+
+function renderLists() {
+  const names = zoneNames();
+  $('#zones').innerHTML = ['ROI', ...names].map(n => `<div class="zrow"><input type="radio" name="z" ${sel === n ? 'checked' : ''} onclick="pick('${n}')"><span class="sw" style="background:${colorOf(n)}"></span><span><b>${n}</b> ${n === 'ROI' ? '<span class="mut">máscara general</span>' : `<input type="text" value="${(cfg.zones[n].label || '').replace(/"/g, '&quot;')}" onchange="cfg.zones['${n}'].label=this.value" style="width:80%">`}</span><button class="btn" onclick="delzone('${n}')">✕</button></div>`).join('');
+  const opt = v => names.map(n => `<option ${n === v ? 'selected' : ''}>${n}</option>`).join('');
+  $('#mans').innerHTML = Object.keys(cfg.maneuvers).sort((a, b) => a - b).map(k => { const m = cfg.maneuvers[k]; return `<div class="zrow" style="grid-template-columns:34px 1fr 50px 50px 30px 30px"><b>M${k}</b><input type="text" value="${(m.name || '').replace(/"/g, '&quot;')}" onchange="cfg.maneuvers['${k}'].name=this.value"><select onchange="cfg.maneuvers['${k}'].from=this.value">${opt(m.from)}</select><select onchange="cfg.maneuvers['${k}'].to=this.value">${opt(m.to)}</select><button class="btn" title="Dibujar curva modelo" onclick="drawPath('${k}')">✎</button><button class="btn" onclick="delman('${k}')">✕</button></div>`; }).join('');
+}
+window.pick = n => { sel = n; $('#sel').textContent = n; };
+window.delzone = n => { if (n === 'ROI') cfg.roi = null; else if (confirm('¿Borrar la zona ' + n + '?')) delete cfg.zones[n]; renderLists(); draw(); };
+window.delman = k => { delete cfg.maneuvers[k]; renderLists(); };
+$('#addzone').onclick = () => { const n = (prompt('Nombre corto de la zona (ej. H):') || '').trim().toUpperCase(); if (!n || n === 'ROI' || cfg.zones[n]) return; cfg.zones[n] = {label: '', polygon: [[10, 10], [60, 10], [60, 40], [10, 40]]}; sel = n; $('#sel').textContent = n; renderLists(); draw(); };
+$('#addman').onclick = () => { const k = String(Math.max(0, ...Object.keys(cfg.maneuvers).map(Number)) + 1), z = zoneNames(); cfg.maneuvers[k] = {name: '', from: z[0], to: z[1] || z[0]}; renderLists(); };
+$('#save').onclick = async () => { await api('config', cfg); $('#saved').textContent = '✓ Guardado en el JSON de configuración'; setTimeout(() => $('#saved').textContent = '', 4000); };
+</script>
+</body>
+</html>

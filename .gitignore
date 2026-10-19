@@ -9,3 +9,8 @@ data/videos/
 *.sumocfg.user
 sim_output/*
 !sim_output/.gitkeep
+
+# CV: pesos de modelos (se descargan solos) y salidas del aforo offline
+*.pt
+cv_module/salidas_offline/
+cv_module/weights/

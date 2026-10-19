@@ -1,0 +1,430 @@
+{
+  "descripcion": "Camara AI City 2021 track4 video 57 (interseccion semaforizada). Zonas dibujadas sobre 800x410.",
+  "model": "yolov8n.pt",
+  "imgsz": 640,
+  "conf": 0.2,
+  "stride": 2,
+  "tracker": "trackers/bytetrack_tuned.yaml",
+  "stitch": {
+    "max_gap_s": 5.0,
+    "radius_diag": 0.6,
+    "radius_per_frame_diag": 0.25,
+    "max_radius_diag": 2.5,
+    "min_dir_cos": 0.3,
+    "max_area_ratio": 2.0,
+    "corr_min": 0.5
+  },
+  "roi": [
+    [
+      0,
+      70
+    ],
+    [
+      800,
+      70
+    ],
+    [
+      800,
+      410
+    ],
+    [
+      0,
+      410
+    ]
+  ],
+  "zones": {
+    "A": {
+      "label": "Arriba (entrada M1, M2)",
+      "polygon": [
+        [
+          285,
+          128
+        ],
+        [
+          425,
+          128
+        ],
+        [
+          425,
+          178
+        ],
+        [
+          285,
+          178
+        ]
+      ]
+    },
+    "B": {
+      "label": "Izquierda (salida M1, M3)",
+      "polygon": [
+        [
+          0,
+          305
+        ],
+        [
+          105,
+          305
+        ],
+        [
+          105,
+          375
+        ],
+        [
+          0,
+          375
+        ]
+      ]
+    },
+    "C": {
+      "label": "Abajo (salida M2, entrada M3)",
+      "polygon": [
+        [
+          470,
+          345
+        ],
+        [
+          800,
+          345
+        ],
+        [
+          800,
+          410
+        ],
+        [
+          470,
+          410
+        ]
+      ]
+    },
+    "E": {
+      "label": "Lejos arriba-izq (salida M4, M5)",
+      "polygon": [
+        [
+          330,
+          90
+        ],
+        [
+          450,
+          90
+        ],
+        [
+          450,
+          135
+        ],
+        [
+          330,
+          135
+        ]
+      ]
+    },
+    "F": {
+      "label": "Inferior izquierda (entrada M5)",
+      "polygon": [
+        [
+          230,
+          350
+        ],
+        [
+          400,
+          350
+        ],
+        [
+          400,
+          410
+        ],
+        [
+          230,
+          410
+        ]
+      ]
+    },
+    "G": {
+      "label": "Borde derecho (entrada M4)",
+      "polygon": [
+        [
+          700,
+          215
+        ],
+        [
+          800,
+          215
+        ],
+        [
+          800,
+          305
+        ],
+        [
+          700,
+          305
+        ]
+      ]
+    }
+  },
+  "maneuvers": {
+    "1": {
+      "name": "De arriba, gira a la izquierda",
+      "from": "A",
+      "to": "B",
+      "path": [
+        [
+          315,
+          156
+        ],
+        [
+          344,
+          195
+        ],
+        [
+          349,
+          240
+        ],
+        [
+          311,
+          270
+        ],
+        [
+          266,
+          289
+        ],
+        [
+          220,
+          303
+        ],
+        [
+          172,
+          314
+        ],
+        [
+          124,
+          320
+        ],
+        [
+          77,
+          329
+        ],
+        [
+          29,
+          337
+        ]
+      ]
+    },
+    "2": {
+      "name": "De arriba, sigue hacia abajo",
+      "from": "A",
+      "to": "C",
+      "path": [
+        [
+          364,
+          152
+        ],
+        [
+          392,
+          175
+        ],
+        [
+          418,
+          201
+        ],
+        [
+          443,
+          227
+        ],
+        [
+          468,
+          253
+        ],
+        [
+          492,
+          280
+        ],
+        [
+          517,
+          308
+        ],
+        [
+          541,
+          335
+        ],
+        [
+          566,
+          361
+        ],
+        [
+          596,
+          381
+        ]
+      ]
+    },
+    "3": {
+      "name": "De abajo, gira a la izquierda",
+      "from": "C",
+      "to": "B",
+      "path": [
+        [
+          771,
+          387
+        ],
+        [
+          693,
+          368
+        ],
+        [
+          613,
+          354
+        ],
+        [
+          532,
+          345
+        ],
+        [
+          452,
+          341
+        ],
+        [
+          370,
+          340
+        ],
+        [
+          289,
+          338
+        ],
+        [
+          208,
+          339
+        ],
+        [
+          127,
+          343
+        ],
+        [
+          46,
+          344
+        ]
+      ]
+    },
+    "4": {
+      "name": "De abajo, sigue hacia arriba-izquierda",
+      "from": "G",
+      "to": "E",
+      "path": [
+        [
+          767,
+          246
+        ],
+        [
+          727,
+          228
+        ],
+        [
+          685,
+          213
+        ],
+        [
+          645,
+          196
+        ],
+        [
+          603,
+          181
+        ],
+        [
+          562,
+          166
+        ],
+        [
+          520,
+          152
+        ],
+        [
+          479,
+          137
+        ],
+        [
+          437,
+          123
+        ],
+        [
+          395,
+          110
+        ]
+      ]
+    },
+    "5": {
+      "name": "Desde inferior izquierda, gira hacia arriba",
+      "from": "F",
+      "to": "E",
+      "path": [
+        [
+          328,
+          384
+        ],
+        [
+          422,
+          378
+        ],
+        [
+          517,
+          370
+        ],
+        [
+          608,
+          345
+        ],
+        [
+          692,
+          302
+        ],
+        [
+          707,
+          224
+        ],
+        [
+          625,
+          177
+        ],
+        [
+          536,
+          146
+        ],
+        [
+          445,
+          120
+        ],
+        [
+          352,
+          97
+        ]
+      ]
+    }
+  },
+  "counting": {
+    "method": "paths",
+    "max_dist_diag": 1.0,
+    "max_p90_diag": 1.6,
+    "min_coverage": 0.25,
+    "coverage_weight": 1.0,
+    "ambiguity": 0.15,
+    "min_len_px": 60,
+    "exit_s": 0.85
+  },
+  "gating": {
+    "max_step_diag": 0.5,
+    "max_area_ratio": 2.5,
+    "reverse_cos": -0.3
+  },
+  "boxmot": {
+    "tracker": "botsort",
+    "reid_weights": "osnet_x0_25_msmt17.pt"
+  },
+  "link": {
+    "window_s": 8.0,
+    "max_dist_diag": 2.0,
+    "dist_per_frame_diag": 0.15,
+    "max_area_ratio": 2.2,
+    "min_dir_cos": 0.0,
+    "app_min": 0.5,
+    "app_weight": 1.0,
+    "max_score": 1.6,
+    "max_chain": 3
+  }
+}

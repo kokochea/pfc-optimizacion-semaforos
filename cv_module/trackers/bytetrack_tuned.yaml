@@ -1,0 +1,8 @@
+# ByteTrack ajustado: memoria larga (autos detenidos en rojo / oclusiones) y umbrales mas bajos
+tracker_type: bytetrack
+track_high_thresh: 0.20
+track_low_thresh: 0.05
+new_track_thresh: 0.30
+track_buffer: 90        # frames que se recuerda un track perdido (30 por defecto)
+match_thresh: 0.85
+fuse_score: True
