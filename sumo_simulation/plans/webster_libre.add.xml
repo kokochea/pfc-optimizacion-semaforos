@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Webster ciclo optimo (V/PHF). Escenario C. Y = 0.646, L = 27 s, C0 = 128.5 s.
+  Ciclo 129 s. Verdes: S1 63 s, S2 15 s, S3 22 s, S4 10 s
+  Generado por sumo_simulation/tools/build_plan.py.
+  Grupos -> maniobras:  G1 A+ (O->E, O->S)  G2 A- (E->O, E->N)  G3 A+G (O->N)  G4 A-G (E->S)
+                        G5 N-S (N->E, N->S) G6 S-N (S->O, S->N) G7 N-S G (N->O) G8 S-N G (S->E)
+  NO MODELADO: peatonales G9-G12 (la red no tiene cruces peatonales) ni offset de coordinacion.
+-->
+<additional>
+    <tlLogic id="RIB_Horneros" type="static" programID="webster_libre" offset="0">
+        <phase duration="63" state="rrrrGGGrrrrrrrGGGrr" name="S1 Recto Ruta (A+/A-)"/>
+        <phase duration="4" state="rrrryyyrrrrrrryyyrr" name="S1 amarillo 4s A+/A-"/>
+        <phase duration="1" state="rrrrrrrrrrrrrrrrrrr" name="S1 rojo 1s"/>
+        <phase duration="15" state="GrrrrrrGGGrrrrrrrGG" name="S2 Giros Ruta + derechas Horneros"/>
+        <phase duration="3" state="Grrrrrryyyrrrrrrryy" name="S2 amarillo 3s A+G/A-G/S-N G (N-S G sigue)"/>
+        <phase duration="1" state="Grrrrrrrrrrrrrrrrrr" name="S2 rojo 1s (N-S G sigue)"/>
+        <phase duration="22" state="GGGGrrrrrrrrrrrrrrr" name="S3 Horneros norte (N-S + N-S G)"/>
+        <phase duration="3" state="yyyyrrrrrrrrrrrrrrr" name="S3 amarillo 3s N-S"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrr" name="S3 rojo 2s (PO amarillo 4 + 1)"/>
+        <phase duration="10" state="rrrrrrrrGGGGGGrrrrr" name="S4 Horneros sur (S-N + S-N G)"/>
+        <phase duration="3" state="rrrrrrrryyyyyyrrrrr" name="S4 amarillo 3s S-N"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrr" name="S4 rojo 2s (PE amarillo 4 + 1)"/>
+    </tlLogic>
+    <WAUT id="webster_libre_aut" refTime="0" startProg="webster_libre"/>
+    <wautJunction wautID="webster_libre_aut" junctionID="RIB_Horneros"/>
+</additional>

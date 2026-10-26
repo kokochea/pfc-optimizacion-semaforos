@@ -186,9 +186,21 @@ previos, compatibles en geometría + tiempo + huella, y decidir la maniobra con 
 
 ---
 
-## 11. Pendientes y límites conocidos
+## 11. Validación contra conteo manual (video 57, primeros 318 s)
 
-- Conteo manual de referencia del video 57 (0–150 s) para medir el error real por maniobra.
+| Maniobra | Conteo Manual | Conteo CV Automático | Diferencia | Exactitud |
+|---|---:|---:|---:|---:|
+| **M1** | 5 | 5 | 0 | **100,0 %** |
+| **M2** | 56 | 52 | -4 | **92,9 %** |
+| **M3** | 5 | 4 | -1 | **80,0 %** |
+| **M4** | 46 | 39 | -7 | **84,8 %** |
+| **M5** | 5 | 4 | -1 | **80,0 %** |
+| **Total** | **117** | **104** | **-13** | **88,9 %** |
+
+---
+
+## 12. Pendientes y límites conocidos
+
 - Comparación offline con CLIP-ReID VeRi sobre los 15 min.
 - Homografía (píxeles → metros) para velocidades y colas en metros; para CIEMSA se puede usar el
   plano a escala 1:500.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Plan 5 CIEMSA a tiempos fijos con verdes nominales (= maximos de Tabla 1-8).
+  Ciclo 150 s. Verdes: S1 50 s, S2 21 s, S3 30 s, S4 30 s
+  Generado por sumo_simulation/tools/build_plan.py.
+  Grupos -> maniobras:  G1 A+ (O->E, O->S)  G2 A- (E->O, E->N)  G3 A+G (O->N)  G4 A-G (E->S)
+                        G5 N-S (N->E, N->S) G6 S-N (S->O, S->N) G7 N-S G (N->O) G8 S-N G (S->E)
+  NO MODELADO: peatonales G9-G12 (la red no tiene cruces peatonales) ni offset de coordinacion.
+-->
+<additional>
+    <tlLogic id="RIB_Horneros" type="static" programID="plan5_fijo" offset="0">
+        <phase duration="50" state="rrrrGGGrrrrrrrGGGrr" name="S1 Recto Ruta (A+/A-)"/>
+        <phase duration="4" state="rrrryyyrrrrrrryyyrr" name="S1 amarillo 4s A+/A-"/>
+        <phase duration="1" state="rrrrrrrrrrrrrrrrrrr" name="S1 rojo 1s"/>
+        <phase duration="21" state="GrrrrrrGGGrrrrrrrGG" name="S2 Giros Ruta + derechas Horneros"/>
+        <phase duration="3" state="Grrrrrryyyrrrrrrryy" name="S2 amarillo 3s A+G/A-G/S-N G (N-S G sigue)"/>
+        <phase duration="1" state="Grrrrrrrrrrrrrrrrrr" name="S2 rojo 1s (N-S G sigue)"/>
+        <phase duration="30" state="GGGGrrrrrrrrrrrrrrr" name="S3 Horneros norte (N-S + N-S G)"/>
+        <phase duration="3" state="yyyyrrrrrrrrrrrrrrr" name="S3 amarillo 3s N-S"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrr" name="S3 rojo 2s (PO amarillo 4 + 1)"/>
+        <phase duration="30" state="rrrrrrrrGGGGGGrrrrr" name="S4 Horneros sur (S-N + S-N G)"/>
+        <phase duration="3" state="rrrrrrrryyyyyyrrrrr" name="S4 amarillo 3s S-N"/>
+        <phase duration="2" state="rrrrrrrrrrrrrrrrrrr" name="S4 rojo 2s (PE amarillo 4 + 1)"/>
+    </tlLogic>
+    <WAUT id="plan5_fijo_aut" refTime="0" startProg="plan5_fijo"/>
+    <wautJunction wautID="plan5_fijo_aut" junctionID="RIB_Horneros"/>
+</additional>

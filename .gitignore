@@ -1,16 +1,28 @@
+# Entornos virtuales y configuración local
 venv/
 .env
 __pycache__/
 *.pyc
+apuntes.txt
+
+# Videos y datos pesados (Computer Vision)
 *.mp4
 *.avi
 *.mov
 data/videos/
-*.sumocfg.user
-sim_output/*
-!sim_output/.gitkeep
 
 # CV: pesos de modelos (se descargan solos) y salidas del aforo offline
 *.pt
 cv_module/salidas_offline/
 cv_module/weights/
+
+# Datos del sponsor (CIEMSA): no se versionan, ver data/ciemsa/README.md
+data/ciemsa/*.xlsx
+
+# Salidas de simulación SUMO (se regeneran)
+*.sumocfg.user
+sumo_simulation/output/*
+!sumo_simulation/output/.gitkeep
+
+# Respaldo de la red previa a netedit (está en el historial, commit 5f87586)
+archive/sumo_simulation/osm.net.antes-de-netedit.xml

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Generado por sumo_simulation/tools/build_demand.py desde el aforo manual de CIEMSA
+  (Conteo Feb2024 - Ruta Interbalnearia y Camino de los Horneros.xlsx, viernes 1/3/2024), franja 13:00-14:00.
+  Llegadas: Poisson (period=exp). Calentamiento: 900 s
+  (repite el bloque 13:00). Hora medida: 900-4500 s.
+  No incluye calle auxiliar / Liber Falco (sin conteo). Largos/aceleraciones de pesados: supuestos.
+  NO EDITAR A MANO.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="moto" vClass="motorcycle" length="2.2" width="0.8" accel="3.5" decel="4.5" sigma="0.5" tau="1.0" minGap="2.5" maxSpeed="22.2"/>
+    <vType id="auto" vClass="passenger" length="4.8" accel="2.6" decel="4.5" sigma="0.5" tau="1.0" minGap="2.5" maxSpeed="20.83"/>
+    <vType id="bus" vClass="bus" length="12.0" accel="1.2" decel="4.0" sigma="0.5" tau="1.0" minGap="2.5" maxSpeed="19.4"/>
+    <vType id="camion_liviano" vClass="truck" length="7.5" accel="1.5" decel="4.0" sigma="0.5" tau="1.0" minGap="2.5" maxSpeed="19.4"/>
+    <vType id="camion_pesado" vClass="truck" length="12.0" accel="1.0" decel="4.0" sigma="0.5" tau="1.0" minGap="2.5" maxSpeed="19.4"/>
+
+    <vTypeDistribution id="mix_m01" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.0172 0.9175 0.0000 0.0069 0.0584"/>
+    <vTypeDistribution id="mix_m02" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.0701 0.6944 0.0000 0.0953 0.1402"/>
+    <vTypeDistribution id="mix_m03" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1304 0.8696 0.0000 0.0000 0.0000"/>
+    <vTypeDistribution id="mix_m04" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.0526 0.9474 0.0000 0.0000 0.0000"/>
+    <vTypeDistribution id="mix_m05" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1004 0.7292 0.0140 0.0657 0.0908"/>
+    <vTypeDistribution id="mix_m06" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1458 0.8333 0.0000 0.0000 0.0208"/>
+    <vTypeDistribution id="mix_m07" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1919 0.7374 0.0202 0.0202 0.0303"/>
+    <vTypeDistribution id="mix_m08" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1562 0.7969 0.0000 0.0000 0.0469"/>
+    <vTypeDistribution id="mix_m09" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.0818 0.7916 0.0000 0.0633 0.0633"/>
+    <vTypeDistribution id="mix_m10" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.2727 0.5455 0.0000 0.0909 0.0909"/>
+    <vTypeDistribution id="mix_m11" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.1481 0.7222 0.0370 0.0185 0.0741"/>
+    <vTypeDistribution id="mix_m12" vTypes="moto auto bus camion_liviano camion_pesado" probabilities="0.2222 0.6667 0.0000 0.0000 0.1111"/>
+
+    <route id="m01_O_a_N" edges="E1 E0"/>
+    <route id="m02_O_a_E" edges="E1 WE_end"/>
+    <route id="m03_O_a_S" edges="E1 NS_mid NS_end"/>
+    <route id="m04_E_a_S" edges="EW_start NS_mid NS_end"/>
+    <route id="m05_E_a_O" edges="EW_start EW_mid EW_end"/>
+    <route id="m06_E_a_N" edges="EW_start E0"/>
+    <route id="m07_N_a_E" edges="-E0 WE_end"/>
+    <route id="m08_N_a_S" edges="-E0 NS_mid NS_end"/>
+    <route id="m09_N_a_O" edges="-E0 EW_mid EW_end"/>
+    <route id="m10_S_a_O" edges="SN_start SN_mid EW_mid EW_end"/>
+    <route id="m11_S_a_N" edges="SN_start SN_mid E0"/>
+    <route id="m12_S_a_E" edges="SN_start SN_mid WE_end"/>
+
+    <!-- calentamiento (repite 13:00) -->
+    <flow id="f01_O_a_N_w" route="m01_O_a_N" type="mix_m01" begin="0" end="900" period="exp(0.081111)" departLane="best" departSpeed="max"/>
+    <flow id="f02_O_a_E_w" route="m02_O_a_E" type="mix_m02" begin="0" end="900" period="exp(0.296667)" departLane="best" departSpeed="max"/>
+    <flow id="f03_O_a_S_w" route="m03_O_a_S" type="mix_m03" begin="0" end="900" period="exp(0.005556)" departLane="best" departSpeed="max"/>
+    <flow id="f04_E_a_S_w" route="m04_E_a_S" type="mix_m04" begin="0" end="900" period="exp(0.011111)" departLane="best" departSpeed="max"/>
+    <flow id="f05_E_a_O_w" route="m05_E_a_O" type="mix_m05" begin="0" end="900" period="exp(0.377778)" departLane="best" departSpeed="max"/>
+    <flow id="f06_E_a_N_w" route="m06_E_a_N" type="mix_m06" begin="0" end="900" period="exp(0.023333)" departLane="best" departSpeed="max"/>
+    <flow id="f07_N_a_E_w" route="m07_N_a_E" type="mix_m07" begin="0" end="900" period="exp(0.026667)" departLane="best" departSpeed="max"/>
+    <flow id="f08_N_a_S_w" route="m08_N_a_S" type="mix_m08" begin="0" end="900" period="exp(0.015556)" departLane="best" departSpeed="max"/>
+    <flow id="f09_N_a_O_w" route="m09_N_a_O" type="mix_m09" begin="0" end="900" period="exp(0.112222)" departLane="best" departSpeed="max"/>
+    <flow id="f10_S_a_O_w" route="m10_S_a_O" type="mix_m10" begin="0" end="900" period="exp(0.006667)" departLane="best" departSpeed="max"/>
+    <flow id="f11_S_a_N_w" route="m11_S_a_N" type="mix_m11" begin="0" end="900" period="exp(0.012222)" departLane="best" departSpeed="max"/>
+    <flow id="f12_S_a_E_w" route="m12_S_a_E" type="mix_m12" begin="0" end="900" period="exp(0.003333)" departLane="best" departSpeed="max"/>
+
+    <!-- 13:00 -->
+    <flow id="f01_O_a_N_00" route="m01_O_a_N" type="mix_m01" begin="900" end="1800" period="exp(0.081111)" departLane="best" departSpeed="max"/>
+    <flow id="f02_O_a_E_00" route="m02_O_a_E" type="mix_m02" begin="900" end="1800" period="exp(0.296667)" departLane="best" departSpeed="max"/>
+    <flow id="f03_O_a_S_00" route="m03_O_a_S" type="mix_m03" begin="900" end="1800" period="exp(0.005556)" departLane="best" departSpeed="max"/>
+    <flow id="f04_E_a_S_00" route="m04_E_a_S" type="mix_m04" begin="900" end="1800" period="exp(0.011111)" departLane="best" departSpeed="max"/>
+    <flow id="f05_E_a_O_00" route="m05_E_a_O" type="mix_m05" begin="900" end="1800" period="exp(0.377778)" departLane="best" departSpeed="max"/>
+    <flow id="f06_E_a_N_00" route="m06_E_a_N" type="mix_m06" begin="900" end="1800" period="exp(0.023333)" departLane="best" departSpeed="max"/>
+    <flow id="f07_N_a_E_00" route="m07_N_a_E" type="mix_m07" begin="900" end="1800" period="exp(0.026667)" departLane="best" departSpeed="max"/>
+    <flow id="f08_N_a_S_00" route="m08_N_a_S" type="mix_m08" begin="900" end="1800" period="exp(0.015556)" departLane="best" departSpeed="max"/>
+    <flow id="f09_N_a_O_00" route="m09_N_a_O" type="mix_m09" begin="900" end="1800" period="exp(0.112222)" departLane="best" departSpeed="max"/>
+    <flow id="f10_S_a_O_00" route="m10_S_a_O" type="mix_m10" begin="900" end="1800" period="exp(0.006667)" departLane="best" departSpeed="max"/>
+    <flow id="f11_S_a_N_00" route="m11_S_a_N" type="mix_m11" begin="900" end="1800" period="exp(0.012222)" departLane="best" departSpeed="max"/>
+    <flow id="f12_S_a_E_00" route="m12_S_a_E" type="mix_m12" begin="900" end="1800" period="exp(0.003333)" departLane="best" departSpeed="max"/>
+
+    <!-- 13:15 -->
+    <flow id="f01_O_a_N_15" route="m01_O_a_N" type="mix_m01" begin="1800" end="2700" period="exp(0.083333)" departLane="best" departSpeed="max"/>
+    <flow id="f02_O_a_E_15" route="m02_O_a_E" type="mix_m02" begin="1800" end="2700" period="exp(0.294444)" departLane="best" departSpeed="max"/>
+    <flow id="f03_O_a_S_15" route="m03_O_a_S" type="mix_m03" begin="1800" end="2700" period="exp(0.005556)" departLane="best" departSpeed="max"/>
+    <flow id="f04_E_a_S_15" route="m04_E_a_S" type="mix_m04" begin="1800" end="2700" period="exp(0.011111)" departLane="best" departSpeed="max"/>
+    <flow id="f05_E_a_O_15" route="m05_E_a_O" type="mix_m05" begin="1800" end="2700" period="exp(0.384444)" departLane="best" departSpeed="max"/>
+    <flow id="f06_E_a_N_15" route="m06_E_a_N" type="mix_m06" begin="1800" end="2700" period="exp(0.026667)" departLane="best" departSpeed="max"/>
+    <flow id="f07_N_a_E_15" route="m07_N_a_E" type="mix_m07" begin="1800" end="2700" period="exp(0.033333)" departLane="best" departSpeed="max"/>
+    <flow id="f08_N_a_S_15" route="m08_N_a_S" type="mix_m08" begin="1800" end="2700" period="exp(0.016667)" departLane="best" departSpeed="max"/>
+    <flow id="f09_N_a_O_15" route="m09_N_a_O" type="mix_m09" begin="1800" end="2700" period="exp(0.101111)" departLane="best" departSpeed="max"/>
+    <flow id="f10_S_a_O_15" route="m10_S_a_O" type="mix_m10" begin="1800" end="2700" period="exp(0.006667)" departLane="best" departSpeed="max"/>
+    <flow id="f11_S_a_N_15" route="m11_S_a_N" type="mix_m11" begin="1800" end="2700" period="exp(0.015556)" departLane="best" departSpeed="max"/>
+    <flow id="f12_S_a_E_15" route="m12_S_a_E" type="mix_m12" begin="1800" end="2700" period="exp(0.002222)" departLane="best" departSpeed="max"/>
+
+    <!-- 13:30 -->
+    <flow id="f01_O_a_N_30" route="m01_O_a_N" type="mix_m01" begin="2700" end="3600" period="exp(0.086667)" departLane="best" departSpeed="max"/>
+    <flow id="f02_O_a_E_30" route="m02_O_a_E" type="mix_m02" begin="2700" end="3600" period="exp(0.307778)" departLane="best" departSpeed="max"/>
+    <flow id="f03_O_a_S_30" route="m03_O_a_S" type="mix_m03" begin="2700" end="3600" period="exp(0.006667)" departLane="best" departSpeed="max"/>
+    <flow id="f04_E_a_S_30" route="m04_E_a_S" type="mix_m04" begin="2700" end="3600" period="exp(0.008889)" departLane="best" departSpeed="max"/>
+    <flow id="f05_E_a_O_30" route="m05_E_a_O" type="mix_m05" begin="2700" end="3600" period="exp(0.390000)" departLane="best" departSpeed="max"/>
+    <flow id="f06_E_a_N_30" route="m06_E_a_N" type="mix_m06" begin="2700" end="3600" period="exp(0.030000)" departLane="best" departSpeed="max"/>
+    <flow id="f07_N_a_E_30" route="m07_N_a_E" type="mix_m07" begin="2700" end="3600" period="exp(0.022222)" departLane="best" departSpeed="max"/>
+    <flow id="f08_N_a_S_30" route="m08_N_a_S" type="mix_m08" begin="2700" end="3600" period="exp(0.021111)" departLane="best" departSpeed="max"/>
+    <flow id="f09_N_a_O_30" route="m09_N_a_O" type="mix_m09" begin="2700" end="3600" period="exp(0.102222)" departLane="best" departSpeed="max"/>
+    <flow id="f10_S_a_O_30" route="m10_S_a_O" type="mix_m10" begin="2700" end="3600" period="exp(0.005556)" departLane="best" departSpeed="max"/>
+    <flow id="f11_S_a_N_30" route="m11_S_a_N" type="mix_m11" begin="2700" end="3600" period="exp(0.017778)" departLane="best" departSpeed="max"/>
+    <flow id="f12_S_a_E_30" route="m12_S_a_E" type="mix_m12" begin="2700" end="3600" period="exp(0.002222)" departLane="best" departSpeed="max"/>
+
+    <!-- 13:45 -->
+    <flow id="f01_O_a_N_45" route="m01_O_a_N" type="mix_m01" begin="3600" end="4500" period="exp(0.072222)" departLane="best" departSpeed="max"/>
+    <flow id="f02_O_a_E_45" route="m02_O_a_E" type="mix_m02" begin="3600" end="4500" period="exp(0.290000)" departLane="best" departSpeed="max"/>
+    <flow id="f03_O_a_S_45" route="m03_O_a_S" type="mix_m03" begin="3600" end="4500" period="exp(0.007778)" departLane="best" departSpeed="max"/>
+    <flow id="f04_E_a_S_45" route="m04_E_a_S" type="mix_m04" begin="3600" end="4500" period="exp(0.011111)" departLane="best" departSpeed="max"/>
+    <flow id="f05_E_a_O_45" route="m05_E_a_O" type="mix_m05" begin="3600" end="4500" period="exp(0.353333)" departLane="best" departSpeed="max"/>
+    <flow id="f06_E_a_N_45" route="m06_E_a_N" type="mix_m06" begin="3600" end="4500" period="exp(0.026667)" departLane="best" departSpeed="max"/>
+    <flow id="f07_N_a_E_45" route="m07_N_a_E" type="mix_m07" begin="3600" end="4500" period="exp(0.027778)" departLane="best" departSpeed="max"/>
+    <flow id="f08_N_a_S_45" route="m08_N_a_S" type="mix_m08" begin="3600" end="4500" period="exp(0.017778)" departLane="best" departSpeed="max"/>
+    <flow id="f09_N_a_O_45" route="m09_N_a_O" type="mix_m09" begin="3600" end="4500" period="exp(0.105556)" departLane="best" departSpeed="max"/>
+    <flow id="f10_S_a_O_45" route="m10_S_a_O" type="mix_m10" begin="3600" end="4500" period="exp(0.005556)" departLane="best" departSpeed="max"/>
+    <flow id="f11_S_a_N_45" route="m11_S_a_N" type="mix_m11" begin="3600" end="4500" period="exp(0.014444)" departLane="best" departSpeed="max"/>
+    <flow id="f12_S_a_E_45" route="m12_S_a_E" type="mix_m12" begin="3600" end="4500" period="exp(0.002222)" departLane="best" departSpeed="max"/>
+</routes>

@@ -1,0 +1,84 @@
+{
+  "metodo": "Uso (desde la raiz del repo):\n    python3 sumo_simulation/tools/medir_saturacion.py      # escribe sumo_simulation/plans/saturacion.json",
+  "por_maniobra": {
+    "1": {
+      "maniobra": "O_a_N",
+      "giro": "l",
+      "intervalo_s": 1.89,
+      "sat_veh_h_carril": 1905
+    },
+    "2": {
+      "maniobra": "O_a_E",
+      "giro": "s",
+      "intervalo_s": 1.863,
+      "sat_veh_h_carril": 1933
+    },
+    "3": {
+      "maniobra": "O_a_S",
+      "giro": "r",
+      "intervalo_s": 3.049,
+      "sat_veh_h_carril": 1181
+    },
+    "4": {
+      "maniobra": "E_a_S",
+      "giro": "l",
+      "intervalo_s": 1.92,
+      "sat_veh_h_carril": 1875
+    },
+    "5": {
+      "maniobra": "E_a_O",
+      "giro": "s",
+      "intervalo_s": 1.732,
+      "sat_veh_h_carril": 2078
+    },
+    "6": {
+      "maniobra": "E_a_N",
+      "giro": "r",
+      "intervalo_s": 2.832,
+      "sat_veh_h_carril": 1271
+    },
+    "7": {
+      "maniobra": "N_a_E",
+      "giro": "l",
+      "intervalo_s": 2.067,
+      "sat_veh_h_carril": 1741
+    },
+    "8": {
+      "maniobra": "N_a_S",
+      "giro": "s",
+      "intervalo_s": 2.067,
+      "sat_veh_h_carril": 1741
+    },
+    "9": {
+      "maniobra": "N_a_O",
+      "giro": "r",
+      "intervalo_s": 1.881,
+      "sat_veh_h_carril": 1914
+    },
+    "10": {
+      "maniobra": "S_a_O",
+      "giro": "l",
+      "intervalo_s": 2.116,
+      "sat_veh_h_carril": 1702
+    },
+    "11": {
+      "maniobra": "S_a_N",
+      "giro": "s",
+      "intervalo_s": 1.953,
+      "sat_veh_h_carril": 1843
+    },
+    "12": {
+      "maniobra": "S_a_E",
+      "giro": "r",
+      "intervalo_s": 1.984,
+      "sat_veh_h_carril": 1814
+    }
+  },
+  "equivalencia": {
+    "moto": 0.92,
+    "auto": 1.0,
+    "bus": 1.31,
+    "camion_liviano": 1.12,
+    "camion_pesado": 1.37
+  }
+}
