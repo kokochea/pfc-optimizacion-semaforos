@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico y Optimización Semafórica — Presentación CIEMSA</title>
+<title>Análisis y Optimización Semafórica — Ruta Interbalnearia y Cno. de los Horneros</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -26,24 +26,24 @@
     padding-bottom: 60px;
   }
   header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    background: #0f172a;
     border-bottom: 1px solid var(--border);
-    padding: 22px 36px;
+    padding: 20px 36px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
   }
-  header h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
-  header p { color: var(--muted); font-size: 0.92rem; margin-top: 3px; }
+  header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+  header p { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
   .badges { display: flex; gap: 10px; flex-wrap: wrap; }
   .badge {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     color: var(--accent);
     padding: 5px 12px;
-    border-radius: 999px;
+    border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -63,8 +63,8 @@
     color: var(--muted);
     border: none;
     border-bottom: 3px solid transparent;
-    padding: 14px 18px;
-    font-size: 0.92rem;
+    padding: 14px 16px;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
@@ -74,14 +74,14 @@
   nav button.active {
     color: var(--accent);
     border-bottom-color: var(--accent);
-    background: rgba(56, 189, 248, 0.06);
+    background: rgba(56, 189, 248, 0.05);
   }
   main { max-width: 1360px; margin: 28px auto; padding: 0 28px; }
   .tab { display: none; }
   .tab.active { display: block; }
-  h2 { font-size: 1.4rem; margin-bottom: 6px; color: #fff; }
-  h3 { font-size: 1.06rem; margin-bottom: 10px; color: #e2e8f0; }
-  .subtitle { color: var(--muted); margin-bottom: 22px; font-size: 0.96rem; }
+  h2 { font-size: 1.35rem; margin-bottom: 6px; color: #fff; }
+  h3 { font-size: 1.04rem; margin-bottom: 10px; color: #e2e8f0; }
+  .subtitle { color: var(--muted); margin-bottom: 22px; font-size: 0.94rem; }
   .grid { display: grid; gap: 18px; margin-bottom: 24px; }
   .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .grid-3 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
@@ -89,32 +89,32 @@
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 20px;
   }
-  .kpi-title { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
-  .kpi-val { font-size: 2.05rem; font-weight: 800; margin: 6px 0; }
-  .kpi-sub { color: var(--muted); font-size: 0.86rem; }
+  .kpi-title { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 1.95rem; font-weight: 700; margin: 6px 0; }
+  .kpi-sub { color: var(--muted); font-size: 0.85rem; }
   .callout {
-    background: rgba(56, 189, 248, 0.08);
+    background: rgba(56, 189, 248, 0.07);
     border-left: 4px solid var(--accent);
     padding: 16px 20px;
-    border-radius: 8px;
+    border-radius: 6px;
     margin-bottom: 22px;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
   .callout.warn {
-    background: rgba(245, 158, 11, 0.1);
+    background: rgba(245, 158, 11, 0.08);
     border-left-color: var(--warn);
   }
   .callout.ok {
-    background: rgba(34, 197, 94, 0.1);
+    background: rgba(34, 197, 94, 0.08);
     border-left-color: var(--ok);
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9rem;
+    font-size: 0.89rem;
   }
   th, td {
     padding: 10px 12px;
@@ -130,16 +130,16 @@
   .num { text-align: right; font-variant-numeric: tabular-nums; }
   .los {
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 6px;
+    padding: 2px 9px;
+    border-radius: 5px;
     font-weight: 700;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
-  .los-A, .los-B, .los-C { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-  .los-D { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
-  .los-E { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-  .los-F { background: rgba(239, 68, 68, 0.22); color: #f87171; }
-  .stage-bar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; margin: 8px 0; font-size: 0.8rem; font-weight: 700; }
+  .los-A, .los-B, .los-C { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+  .los-D { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+  .los-E { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+  .los-F { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+  .stage-bar { display: flex; height: 28px; border-radius: 5px; overflow: hidden; margin: 7px 0; font-size: 0.78rem; font-weight: 700; }
   .st-S1 { background: #38bdf8; color: #0f172a; display: flex; align-items: center; justify-content: center; }
   .st-S2 { background: #a855f7; color: #fff; display: flex; align-items: center; justify-content: center; }
   .st-S3 { background: #22c55e; color: #0f172a; display: flex; align-items: center; justify-content: center; }
@@ -149,11 +149,11 @@
     background: #0f172a;
     color: var(--muted);
     border: 1px solid var(--border);
-    padding: 8px 15px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
   .pill-btn.active {
     background: var(--accent);
@@ -166,134 +166,134 @@
     border: 1px solid var(--border);
     color: #fff;
     padding: 5px 8px;
-    border-radius: 6px;
+    border-radius: 5px;
     text-align: right;
     font-weight: 600;
   }
-  .tag { font-size: 0.78rem; padding: 3px 9px; border-radius: 4px; background: #334155; color: #e2e8f0; display: inline-block; }
+  .tag { font-size: 0.76rem; padding: 3px 8px; border-radius: 4px; background: #334155; color: #cbd5e1; display: inline-block; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>🚦 Diagnóstico y Optimización Semafórica</h1>
-    <p>Cruce Piloto: Ruta Interbalnearia y Camino de los Horneros · Horario estudiado: 13:00 a 14:00 hs</p>
+    <h1>Análisis y Optimización Semafórica — Avance de Proyecto</h1>
+    <p>Cruce estudiado: Ruta Interbalnearia y Camino de los Horneros · Hora base: 13:00 a 14:00 hs (Plan 5)</p>
   </div>
   <div class="badges">
     <span class="badge">Facultad de Ingeniería — UM</span>
-    <span class="badge">Sponsor: CIEMSA</span>
+    <span class="badge">Contraparte: CIEMSA</span>
   </div>
 </header>
 
 <nav id="tabs">
-  <button class="active" data-tab="resumen">1. Resumen de Resultados</button>
-  <button class="active-none" data-tab="comparacion">2. Plan Actual vs. Plan Optimizado</button>
-  <button class="active-none" data-tab="accesos">3. Colas y Espera por Acceso</button>
-  <button class="active-none" data-tab="camara">4. Conteo Automático con Cámaras</button>
-  <button class="active-none" data-tab="incidentes">5. Respuesta ante Accidentes</button>
-  <button class="active-none" data-tab="validacion">6. Fidelidad de la Simulación</button>
-  <button class="active-none" data-tab="preguntas">7. Consultas para CIEMSA</button>
+  <button class="active" data-tab="resumen">1. Diagnóstico General</button>
+  <button data-tab="comparacion">2. Comparación de Escenarios</button>
+  <button data-tab="accesos">3. Desempeño por Acceso</button>
+  <button data-tab="camara">4. Conteo con Cámaras</button>
+  <button data-tab="incidentes">5. Control ante Incidentes (En desarrollo)</button>
+  <button data-tab="validacion">6. Calibración del Modelo</button>
+  <button data-tab="preguntas">7. Consultas Técnicas</button>
 </nav>
 
 <main>
-  <!-- ==================== TAB 1: RESUMEN DE RESULTADOS ==================== -->
+  <!-- ==================== TAB 1: DIAGNOSTICO GENERAL ==================== -->
   <section class="tab active" id="tab-resumen">
-    <h2>Resumen Ejecutivo: ¿Qué hicimos y qué encontramos?</h2>
-    <p class="subtitle">Reconstruimos el cruce de Ruta Interbalnearia y Camino de los Horneros con los datos reales de CIEMSA (13:00 a 14:00 hs) para evaluar el Plan 5 actual, optimizar los tiempos de verde y automatizar los conteos con cámaras.</p>
+    <h2>Diagnóstico del Cruce (13:00 a 14:00 hs)</h2>
+    <p class="subtitle">Modelamos la intersección con los datos de aforo de febrero 2024 y la estructura del Plan 5 (julio 2025), asumiendo que el controlador actual opera de forma coordinada-actuada cediendo el verde sobrante a la Ruta Interbalnearia.</p>
 
     <div class="grid grid-4">
       <div class="card">
-        <div class="kpi-title">Tránsito real en la hora</div>
+        <div class="kpi-title">Volumen Horario Estudiado</div>
         <div class="kpi-val" style="color:var(--accent)">3.500 <span style="font-size:1rem;font-weight:500">veh/h</span></div>
-        <div class="kpi-sub">12 movimientos · Hasta 24 % de camiones y ómnibus en la Ruta</div>
+        <div class="kpi-sub">12 maniobras · 17 % a 24 % de pesados en Ruta Interbalnearia</div>
       </div>
       <div class="card">
-        <div class="kpi-title">Mejora en Tiempos Fijos</div>
-        <div class="kpi-val" style="color:var(--ok)">-91 % <span style="font-size:1rem;font-weight:500">espera</span></div>
-        <div class="kpi-sub">De casi 9 min de demora (534 s) a 47 s por vehículo manteniendo el ciclo de 150 s</div>
+        <div class="kpi-title">Plan 5 Actual (Actuado, 150 s)</div>
+        <div class="kpi-val" style="color:var(--text)">42,9 s <span style="font-size:1rem;font-weight:500">/ veh</span></div>
+        <div class="kpi-sub">Nivel de Servicio D · La Ruta recibe ~80 s reales por corte temprano de Horneros</div>
       </div>
       <div class="card">
-        <div class="kpi-title">Mejor Escenario Logrado</div>
-        <div class="kpi-val" style="color:var(--accent)">41,4 s <span style="font-size:1rem;font-weight:500">/ veh</span></div>
-        <div class="kpi-sub">Ciclo óptimo de 129 s + corte temprano cuando no hay autos (Nivel de Servicio D)</div>
+        <div class="kpi-title">Webster + Actuado (Ciclo 129 s)</div>
+        <div class="kpi-val" style="color:var(--ok)">41,4 s <span style="font-size:1rem;font-weight:500">/ veh</span></div>
+        <div class="kpi-sub">Nivel de Servicio D · Reduce ~6 s la espera en los accesos de Horneros</div>
       </div>
       <div class="card">
-        <div class="kpi-title">Precisión del Conteo por Cámara</div>
-        <div class="kpi-val" style="color:var(--ok)">88,9 %</div>
-        <div class="kpi-sub">104 de 117 vehículos contados y clasificados por maniobra automáticamente</div>
+        <div class="kpi-title">Conteo por Cámara (Muestra 318 s)</div>
+        <div class="kpi-val" style="color:var(--accent)">88,9 %</div>
+        <div class="kpi-sub">104 de 117 vehículos detectados contra conteo manual en video de prueba</div>
       </div>
     </div>
 
-    <div class="callout warn">
-      <strong>💡 El hallazgo principal en el cruce (13:00 a 14:00 hs):</strong><br>
-      En la documentación del <strong>Plan 5 actual (ciclo de 150 segundos)</strong>, el movimiento principal —<strong>seguir recto por Ruta Interbalnearia (Etapa 1)</strong>— tiene asignados <strong>50 segundos de verde</strong>, mientras que los accesos de Camino de los Horneros (Etapas 3 y 4) tienen hasta <strong>30 segundos cada uno</strong>.<br><br>
-      Sin embargo, a las 13:00 hs por la Ruta circulan más de <strong>2.500 vehículos por hora</strong> (con muchos camiones pesados), mientras que desde Horneros Sur llegan solo <strong>85 vehículos en toda la hora</strong>.<br>
-      • <strong>Consecuencia:</strong> Si el semáforo cumple esos tiempos nominales fijos (`50 / 21 / 30 / 30 s`) o mantiene fijos los 30 s de Horneros por el cruce peatonal, <strong>50 segundos no alcanzan para vaciar la Ruta</strong> y se forma una fila permanente.<br>
-      • <strong>Solución inmediata:</strong> Reasignando los segundos de verde con el método de <strong>Webster</strong> (dándole <strong>76 s a la Ruta y 12 s a Horneros Sur</strong>, sin cambiar el ciclo de 150 s que coordina con los otros cruces), <strong>desaparece el embotellamiento</strong> y se ahorran más de 180 litros de combustible por hora.
+    <div class="callout">
+      <strong>Observación técnica principal sobre el Plan 5 (13:00 a 14:00 hs):</strong><br>
+      En la planilla del Plan 5 (ciclo de 150 s), los verdes máximos de tabla son <strong><code>50 / 21 / 30 / 30 s</code></strong> (Etapas <code>S1 / S2 / S3 / S4</code>). Sin embargo, a las 13:00 hs la Ruta Interbalnearia (`S1`) recibe ~2.500 veh/h y físicamente necesita más de 70 s de verde por ciclo para no saturarse.<br><br>
+      • <strong>Cómo opera hoy (Plan 5 Actuado, Escenario A):</strong> Como desde Horneros Sur (`S4`) llegan solo 85 veh/h, los detectores cortan antes las fases secundarias (`S2`, `S3` y `S4`) y le transfieren ese tiempo sobrante a la Ruta (`S1`). En la simulación esto hace que el verde efectivo promedio sea <strong><code>80 / 17 / 23 / 11 s</code></strong>, operando de forma estable con <strong>42,9 s/veh de demora</strong>.<br>
+      • <strong>Coincidencia con el cálculo de Webster (Escenario B):</strong> Al calcular con el método de Webster qué tiempos debería tener el ciclo de 150 s para este caudal, el reparto da <strong><code>76 / 17 / 26 / 12 s</code></strong>. Es decir, el cálculo teórico confirma los tiempos a los que hoy llega el controlador gracias a los sensores.<br>
+      • <strong>Riesgo detectado y margen de ajuste:</strong> Hoy el cruce depende de que `S3` y `S4` corten rápido; si un detector de Horneros queda en llamada constante o si las fases peatonales retienen los 30 s completos (`A_pasivo` / `A_fijo`), el verde de la Ruta cae a 50–54 s y el acceso Este entra en saturación (>340 s de demora). Ajustar los topes base a los valores de Webster (`76/17/26/12 s`) o bajar el ciclo a <strong>129 s (`C_act`)</strong> elimina ese riesgo y reduce la espera en las ramas secundarias.
     </div>
 
     <div class="grid grid-3">
       <div class="card">
-        <h3>1. Conteo Automático con Cámaras</h3>
-        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:12px;">
-          El conteo que hoy se hace a mano en la calle se automatiza leyendo el video de una cámara fija: el sistema sigue a cada vehículo de principio a fin y entrega la planilla Excel con el formato exacto de CIEMSA.
+        <h3>1. Módulo de Conteo por Video</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+          Herramienta para procesar grabaciones de cámaras fijas, seguir la trayectoria de cada vehículo en el cruce y generar la planilla Excel dividida cada 15 minutos por maniobra y categoría vehicular.
         </p>
-        <span class="tag">Ahorro de operativos manuales en calle</span>
+        <span class="tag">Probado en video de muestra (318 s)</span>
       </div>
       <div class="card">
-        <h3>2. Simulación Fiel a la Realidad</h3>
-        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:12px;">
-          Replicamos los carriles reales del cruce, la proporción exacta de motos, autos, ómnibus y camiones de cada giro, y probamos cada plan en 10 días distintos de tránsito aleatorio para tener resultados seguros.
+        <h3>2. Modelo Calibrado en SUMO</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+          Simulación microscópica con llegadas aleatorias (Poisson), porcentaje real de pesados por giro, 15 minutos de calentamiento previo y 10 corridas independientes por escenario.
         </p>
-        <span class="tag">Coincidencia del 99 % con el aforo de CIEMSA</span>
+        <span class="tag">Desvío GEH &lt; 0,7 en las 12 maniobras</span>
       </div>
       <div class="card">
-        <h3>3. Planes Semafóricos Optimizados</h3>
-        <p style="color:var(--muted);font-size:0.92rem;margin-bottom:12px;">
-          Calculamos cuánto verde necesita realmente cada fase según su volumen de tránsito y cantidad de camiones, respetando siempre los tiempos mínimos de seguridad y los amarillos/rojos actuales de CIEMSA.
+        <h3>3. Optimización Base y Ante Incidentes</h3>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+          Cálculo de ciclos y verdes mediante el método de Webster (para demanda normal) y diseño de un ajuste ciclo a ciclo por lógica difusa para responder cuando se bloquea un carril o cambia el flujo.
         </p>
-        <span class="tag">Aplicable hoy mismo en el controlador</span>
+        <span class="tag">Webster evaluado · Mamdani en implementación</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 2: COMPARACION PLAN ACTUAL VS OPTIMIZADO ==================== -->
+  <!-- ==================== TAB 2: COMPARACION DE ESCENARIOS ==================== -->
   <section class="tab" id="tab-comparacion">
-    <h2>Comparación: Plan 5 Actual vs. Planes Optimizados (Webster)</h2>
-    <p class="subtitle">¿Cómo se reparten los segundos de luz verde en cada alternativa y qué impacto tienen en la espera de los conductores?</p>
+    <h2>Comparación: Plan 5 Actuado vs. Alternativas de Webster</h2>
+    <p class="subtitle">Todos los verdes se informan en el orden <strong>Etapa 1 (Ruta) / Etapa 2 (Giros) / Etapa 3 (Horneros N) / Etapa 4 (Horneros S)</strong>, más 19 s fijos de amarillos y rojos.</p>
 
     <div class="card" style="margin-bottom:22px;">
-      <h3>Distribución de los Segundos de Luz Verde en cada Ciclo</h3>
-      <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">
-        <span style="color:#38bdf8;font-weight:700;">■ Etapa 1:</span> Recto por Ruta Interbalnearia &nbsp;|&nbsp;
-        <span style="color:#a855f7;font-weight:700;">■ Etapa 2:</span> Giros a la izquierda desde Ruta &nbsp;|&nbsp;
-        <span style="color:#22c55e;font-weight:700;">■ Etapa 3:</span> Salida desde Horneros Norte &nbsp;|&nbsp;
-        <span style="color:#f59e0b;font-weight:700;">■ Etapa 4:</span> Salida desde Horneros Sur &nbsp;|&nbsp;
-        <span style="color:#94a3b8;font-weight:700;">■ Amarillos y Rojos:</span> 19 s fijos por seguridad
+      <h3>Reparto Promedio del Ciclo en Cada Escenario</h3>
+      <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">
+        <span style="color:#38bdf8;font-weight:700;">■ S1:</span> Recto Ruta Interbalnearia &nbsp;|&nbsp;
+        <span style="color:#a855f7;font-weight:700;">■ S2:</span> Giros izquierda Ruta &nbsp;|&nbsp;
+        <span style="color:#22c55e;font-weight:700;">■ S3:</span> Horneros Norte &nbsp;|&nbsp;
+        <span style="color:#f59e0b;font-weight:700;">■ S4:</span> Horneros Sur &nbsp;|&nbsp;
+        <span style="color:#94a3b8;font-weight:700;">■ Entreverdes:</span> 19 s fijos
       </p>
       <div id="splits-bars"></div>
     </div>
 
     <div class="card" style="margin-bottom:22px;">
-      <h3>Resultados Promedio en la Hora (13:00 a 14:00 hs)</h3>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:12px;">
-        <em>Nota sobre el Nivel de Servicio (escala internacional de A a F):</em> <strong>A–C</strong> = tránsito fluido (menos de 35 s de espera); <strong>D</strong> = espera moderada aceptable en hora pico (35 a 55 s); <strong>E</strong> = al límite de capacidad (55 a 80 s); <strong>F</strong> = embotellamiento / colapso (más de 80 s).
+      <h3>Resultados en la Hora de Estudio (13:00 a 14:00 hs — Media de 10 corridas)</h3>
+      <p style="color:var(--muted);font-size:0.84rem;margin-bottom:12px;">
+        <em>Escala HCM de Nivel de Servicio (LOS):</em> <strong>A–C</strong> (&lt; 35 s/veh); <strong>D</strong> (35 a 55 s/veh); <strong>E</strong> (55 a 80 s/veh); <strong>F</strong> (&gt; 80 s/veh, demanda supera capacidad).
       </p>
       <div style="overflow-x:auto;">
         <table id="scenarios-table">
           <thead>
             <tr>
-              <th>Opción</th>
-              <th>Qué hace este plan</th>
-              <th class="num">Duración del Ciclo</th>
-              <th class="num">Verdes (Etapa 1 / 2 / 3 / 4)</th>
-              <th class="num">Demora Promedio por Vehículo</th>
-              <th>Nivel de Servicio</th>
-              <th class="num">Tiempo Total de Cruce</th>
-              <th class="num">Fila Máxima</th>
-              <th class="num">Combustible Gastado</th>
-              <th class="num">Emisiones CO₂</th>
+              <th>Escenario</th>
+              <th>Modo de operación</th>
+              <th class="num">Ciclo Medio</th>
+              <th class="num">Verdes Medios (S1 / S2 / S3 / S4)</th>
+              <th class="num">Demora Media</th>
+              <th>Nivel (LOS)</th>
+              <th class="num">Tiempo en Red</th>
+              <th class="num">Cola Máxima</th>
+              <th class="num">Combustible</th>
+              <th class="num">CO₂</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -303,123 +303,123 @@
 
     <div class="grid grid-2">
       <div class="card">
-        <h3>¿Qué pasa si comparamos mano a mano cada alternativa?</h3>
+        <h3>Comparaciones Directas contra el Plan 5 Actuado (`A`)</h3>
         <table id="paired-table">
           <thead>
             <tr>
-              <th>Comparación entre planes</th>
-              <th class="num">Ahorro de tiempo por auto</th>
-              <th class="num">Mejora %</th>
-              <th>Conclusión</th>
+              <th>Comparación</th>
+              <th class="num">Diferencia de demora</th>
+              <th class="num">Variación %</th>
+              <th>Lectura técnica</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="card">
-        <h3>Tres conclusiones prácticas para CIEMSA</h3>
-        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:12px;">
-          <li><strong>1. Si hay que mantener el ciclo de 150 s por coordinación con otros semáforos (Opción B):</strong> Cambiar los verdes fijos de <code>50 / 21 / 30 / 30 s</code> a <strong><code>76 / 17 / 26 / 12 s</code></strong> elimina por completo el embotellamiento en la Ruta y reduce un <strong>91 % la demora</strong> respecto al plan fijo actual.</li>
-          <li><strong>2. Por qué hoy el cruce no colapsa si usa sensores (Opción A):</strong> Cuando los sensores cortan antes el verde de Horneros porque no vienen autos y le regalan todos esos segundos sobrantes a la Ruta, la Ruta termina recibiendo en promedio <strong>80 segundos de verde</strong>, ¡casi exactamente los <strong>76 segundos</strong> que calcula nuestra optimización matemática!</li>
-          <li><strong>3. Si se permite ajustar también el ciclo (Opción C + Sensores):</strong> Reducir el ciclo de 150 s a <strong>129 s</strong> combinando los tiempos de Webster con los sensores logra el menor tiempo de espera de todos (<strong>41,4 s por vehículo</strong>), porque los autos que giran o salen de Horneros esperan menos tiempo el cambio de luz.</li>
+        <h3>Qué muestran estos números</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:12px;">
+          <li><strong>1. En condiciones normales, el Plan 5 actuado (`A`) ya trabaja cerca del óptimo de 150 s:</strong> Como los sensores cortan Horneros y pasan el sobrante a la Ruta, `A` promedia <code>80/17/23/11 s</code> y logra 42,9 s/veh (incluso 4,5 s mejor que `B` a tiempos fijos, porque `A` aprovecha cada hueco ciclo a ciclo).</li>
+          <li><strong>2. Qué aporta entonces el cálculo de Webster en 150 s (`B`):</strong> Muestra que los topes nominales de la tabla (<code>50/21/30/30 s</code>) están desbalanceados para esta hora. Si por falla de un detector o por demanda peatonal `S3` y `S4` consumen sus 30 s (`A_pasivo` o `A_fijo`), el cruce colapsa. Fijar los máximos cerca de <code>76/17/26/12 s</code> acota ese riesgo sin cambiar el ciclo de 150 s.</li>
+          <li><strong>3. Efecto de reducir el ciclo a 129 s (`C_act`):</strong> Es el punto óptimo de Webster para este flujo. Si la coordinación del corredor permite bajar el ciclo de 150 s a 129 s manteniendo los sensores, la demora global baja a <strong>41,4 s/veh</strong> y los accesos de Horneros esperan ~6 s menos el cambio de luz.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 3: COLAS Y ESPERA POR ACCESO ==================== -->
+  <!-- ==================== TAB 3: DESEMPENO POR ACCESO ==================== -->
   <section class="tab" id="tab-accesos">
-    <h2>¿Cuánto se espera y qué largo tiene la fila en cada calle?</h2>
-    <p class="subtitle">Hacé clic en cualquiera de los planes para ver cómo le va a cada una de las 4 ramas del cruce.</p>
+    <h2>Desempeño por Acceso (Colas y Demoras)</h2>
+    <p class="subtitle">Seleccioná cada escenario para comparar la espera promedio y la longitud de cola en las 4 ramas.</p>
 
     <div id="approach-selector" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;"></div>
     <div class="grid grid-4" id="approach-cards"></div>
 
     <div class="card">
-      <h3>¿Conviene calcular el semáforo para el promedio de la hora o para los 15 minutos más cargados?</h3>
-      <p style="color:var(--muted);font-size:0.92rem;margin-bottom:12px;">
-        Entre las 13:00 y las 14:00 hs el tránsito es bastante parejo, pero el cuarto de hora de <strong>13:30 a 13:45 hs</strong> trae un 3 % más de vehículos que el promedio (901 autos en 15 minutos, equivalente a 3.604 autos/hora). Probamos ambas formas de diseño:
+      <h3>Sensibilidad: Diseño con Factor de Hora Pico (PHF) vs. Promedio Horario</h3>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:12px;">
+        El cuarto de hora de <strong>13:30 a 13:45 hs</strong> presenta un caudal un 3 % mayor al promedio de la hora (901 veh en 15 min, equivalente a 3.604 veh/h, $\text{PHF} = 0{,}971$). Comparamos el diseño de Webster usando ese cuarto de hora pico contra el promedio horario simple:
       </p>
       <table>
         <thead>
           <tr>
-            <th>Forma de calcular los tiempos del semáforo</th>
-            <th class="num">Tránsito considerado</th>
-            <th class="num">Ciclo resultante</th>
-            <th class="num">Verdes (Etapa 1 / 2 / 3 / 4)</th>
-            <th class="num">Espera promedio</th>
-            <th>Estabilidad ante ráfagas de tránsito</th>
+            <th>Criterio de dimensionamiento</th>
+            <th class="num">Flujo de diseño</th>
+            <th class="num">Ciclo óptimo</th>
+            <th class="num">Verdes (S1 / S2 / S3 / S4)</th>
+            <th class="num">Demora media</th>
+            <th class="num">Desvío entre corridas (SD)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Diseñar para los 15 min más cargados (Recomendado)</strong></td>
+            <td><strong>Con Factor de Hora Pico (Escenario C)</strong></td>
             <td class="num">3.604 veh/h</td>
             <td class="num"><strong>129 s</strong></td>
             <td class="num">63 / 15 / 22 / 10 s</td>
-            <td class="num"><strong>46,4 s</strong> (Nivel D)</td>
-            <td style="color:var(--ok);font-weight:600;">Muy estable: absorbe mejor los momentos pico sin dejar cola</td>
+            <td class="num"><strong>46,4 s</strong> (LOS D)</td>
+            <td class="num" style="color:var(--ok);font-weight:600;">± 3,9 s (más estable)</td>
           </tr>
           <tr>
-            <td>Diseñar solo para el promedio de la hora</td>
+            <td>Promedio horario sin PHF (Escenario C_horario)</td>
             <td class="num">3.500 veh/h</td>
             <td class="num">122 s</td>
             <td class="num">59 / 14 / 21 / 9 s</td>
-            <td class="num">46,7 s (Nivel D)</td>
-            <td style="color:var(--warn);">Un 55 % más sensible cuando llegan varios camiones seguidos</td>
+            <td class="num">46,7 s (LOS D)</td>
+            <td class="num" style="color:var(--warn);">± 6,1 s (mayor variabilidad en ráfagas)</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- ==================== TAB 4: CONTEO AUTOMATICO CON CAMARAS ==================== -->
+  <!-- ==================== TAB 4: CONTEO CON CAMARAS ==================== -->
   <section class="tab" id="tab-camara">
-    <h2>Conteo Automático de Tránsito a través de Cámaras</h2>
-    <p class="subtitle">Los datos de tránsito que hoy usamos son de febrero de 2024 y se tomaron a mano. Desarrollamos una herramienta que mira el video de una cámara y arma sola la planilla de conteo de CIEMSA.</p>
+    <h2>Módulo de Conteo Automático con Cámaras</h2>
+    <p class="subtitle">Desarrollo de visión computacional para automatizar la generación de planillas de aforo a partir de videos de cámaras fijas.</p>
 
     <div class="grid grid-3">
       <div class="card">
-        <div class="kpi-title">Exactitud comprobada</div>
+        <div class="kpi-title">Concordancia en video de prueba</div>
         <div class="kpi-val" style="color:var(--ok)">88,9 %</div>
-        <div class="kpi-sub">Comparado contra conteo humano vehículo por vehículo (104 de 117 autos detectados)</div>
+        <div class="kpi-sub">104 vehículos contados por el software vs. 117 contados manualmente (318 s)</div>
       </div>
       <div class="card">
-        <div class="kpi-title">Qué distingue el sistema</div>
-        <div class="kpi-val" style="color:var(--accent)">Maniobra y Tipo</div>
-        <div class="kpi-sub">Sabe desde qué calle entró, hacia cuál dobló y si es moto, auto, ómnibus o camión</div>
+        <div class="kpi-title">Clasificación implementada</div>
+        <div class="kpi-val" style="color:var(--accent)">Origen-Destino + Clase</div>
+        <div class="kpi-sub">Asigna cada trayectoria a su maniobra y separa livianos, motos, buses y camiones</div>
       </div>
       <div class="card">
-        <div class="kpi-title">Resultado que entrega</div>
-        <div class="kpi-val" style="color:var(--accent)">Planilla CIEMSA</div>
-        <div class="kpi-sub">Genera automáticamente el archivo Excel separado cada 15 minutos listo para usar</div>
+        <div class="kpi-title">Salida del procesamiento</div>
+        <div class="kpi-val" style="color:var(--accent)">Excel 15 min</div>
+        <div class="kpi-sub">Exporta los conteos en bloques de 15 minutos con la estructura de planilla de CIEMSA</div>
       </div>
     </div>
 
     <div class="grid grid-2">
       <div class="card">
-        <h3>¿Cómo funciona en la práctica?</h3>
-        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:12px;">
-          <li><strong>1. Se dibuja una sola vez el recorrido de cada giro sobre la imagen:</strong> En una pantalla web simple, el operador marca con el mouse una línea por cada maniobra del cruce.</li>
-          <li><strong>2. Sigue a los vehículos aunque frenen en el semáforo en rojo:</strong> A diferencia de los contadores simples que pierden el rastro cuando la fila se detiene o cuando pasa un camión grande por delante, el sistema recuerda la posición y apariencia de cada vehículo para no contarlo dos veces ni perderlo.</li>
-          <li><strong>3. Cuenta recién cuando el vehículo completa el cruce:</strong> Así evita confundir un auto que iba a seguir recto con uno que se cambia de carril para doblar.</li>
-          <li><strong>4. Funciona en una computadora estándar de oficina:</strong> No necesita equipamiento especial para procesar los videos grabados.</li>
+        <h3>Método de funcionamiento y alcance actual</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:12px;">
+          <li><strong>Configuración geométrica por cámara:</strong> En una interfaz web se dibuja una linea por cada maniobra sobre un fotograma del cruce.</li>
+          <li><strong>Seguimiento continuo durante el rojo:</strong> Utiliza detección a traves de la camara y seguimiento multi-objeto con memoria de detecciones para mantener el identificador de los vehículos detenidos en la cola.</li>
+          <li><strong>Asignación por trayectoria completa:</strong> El vehículo se contabiliza al completar el cruce según la similitud geométrica de todo su recorrido, reduciendo errores por cambios de carril.</li>
+          <li><strong>Limitación actual a validar:</strong> Como no contamos con grabaciones de Ruta Interbalnearia y Horneros, la validación se realizó sobre un video vial de prueba con nieve y baja resolución.</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>Prueba Real: Conteo Automático vs. Conteo Humano (Primeros 5 minutos de video)</h3>
-        <p style="color:var(--muted);font-size:0.86rem;margin-bottom:10px;">
-          Probamos el sistema sobre un video de cámara vial en condiciones difíciles (baja calidad de imagen y nieve) y contamos a mano los primeros 318 segundos para medir su precisión real:
+        <h3>Validación Preliminar: Conteo Automático vs. Manual (318 s)</h3>
+        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
+          Comparación vehículo a vehículo en los primeros 318 segundos del video de prueba (valores manuales editables):
         </p>
         <table id="cv-table">
           <thead>
             <tr>
-              <th>Movimiento en el cruce</th>
-              <th class="num">Contado por la Cámara</th>
-              <th class="num">Contado a Mano</th>
+              <th>Maniobra evaluada</th>
+              <th class="num">Conteo Software</th>
+              <th class="num">Conteo Manual</th>
               <th class="num">Diferencia</th>
-              <th class="num">Precisión</th>
+              <th class="num">Exactitud</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -428,59 +428,59 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 5: RESPUESTA ANTE ACCIDENTES ==================== -->
+  <!-- ==================== TAB 5: CONTROL ANTE INCIDENTES ==================== -->
   <section class="tab" id="tab-incidentes">
-    <h2>Próximo Paso: Semáforo Inteligente ante Accidentes o Imprevistos</h2>
-    <p class="subtitle">Un plan fijo (incluso optimizado) no sabe si hubo un choque que tapó un carril. El siguiente paso del proyecto es un ajuste automático ciclo a ciclo.</p>
+    <h2>Siguiente Etapa: Ajuste Ciclo a Ciclo ante Incidentes (Lógica Difusa)</h2>
+    <p class="subtitle">Diseño del controlador adaptativo para situaciones donde se reduce la capacidad de un acceso (ej. carril obstruido) o cambia bruscamente la demanda.</p>
 
-    <div class="callout ok">
-      <strong>¿Cómo actúa el sistema cuando ocurre un imprevisto en la calle?</strong><br>
-      Imaginemos que un camión sufre un desperfecto o hay un choque leve en la Ruta Interbalnearia y <strong>de los 2 carriles queda habilitado 1 solo</strong>. La capacidad de paso se reduce a la mitad en el acto.<br>
-      En lugar de cambiar las luces a cada segundo (lo que desordenaría la coordinación con los otros semáforos de la ruta), nuestro sistema <strong>evalúa al final de cada ciclo de 150 segundos cuántos vehículos quedaron atrapados sin poder cruzar</strong> y le transfiere segundos de verde desde las calles que están vacías hacia la Ruta.
+    <div class="callout">
+      <strong>¿Por qué sumar esta capa si el Plan 5 actuado y Webster ya funcionan en Nivel D?</strong><br>
+      En condiciones normales, los tiempos de Webster o la actuación por brecha (`A` / `C_act`) resuelven bien la demanda de las 13:00 hs. El problema aparece cuando ocurre una <strong>reducción imprevista de capacidad</strong> (por ejemplo, un vehículo detenido o siniestro leve que deja 1 solo carril habilitado en la Ruta en lugar de 2) o un pico fuera de horario.<br>
+      En ese caso, la fase `S1` llega a su tope máximo y corta en amarillo dejando una fila larga sin cruzar, mientras las demás etapas siguen con sus topes habituales. El controlador difuso propuesto <strong>evalúa al final de cada ciclo la cola residual que quedó sin descargar</strong> y reasigna segundos de verde para el ciclo siguiente sin alterar el ciclo de coordinación de 150 s.
     </div>
 
     <div class="grid grid-2">
       <div class="card">
-        <h3>Qué mira el sistema al terminar cada ciclo</h3>
-        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:12px;">
-          <li><strong>1. ¿Quedó fila sin poder cruzar cuando la luz pasó a amarillo?</strong><br>
-            Si al terminar el verde de la Ruta todavía quedaron más de 8 autos esperando por carril, es señal clara de que hubo un bloqueo o un pico extraordinario.</li>
-          <li><strong>2. ¿Qué tan cargadas están las demás calles?</strong><br>
-            Mira si Camino de los Horneros o los giros tienen margen para ceder segundos sin generarles cola a ellos.</li>
-          <li><strong>3. Respeta siempre los mínimos de seguridad de CIEMSA:</strong><br>
-            Nunca baja ninguna fase por debajo de los segundos mínimos establecidos por CIEMSA (20 s en Ruta, 9–10 s en giros y Horneros).</li>
+        <h3>Variables de entrada (medidas al cierre de cada ciclo)</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:12px;">
+          <li><strong>1. Cola residual al fin de verde:</strong><br>
+            Cantidad de vehículos por carril que quedaron detenidos cuando la etapa pasó a amarillo. Es el indicador directo de que el tiempo de verde no alcanzó en ese ciclo.</li>
+          <li><strong>2. Intensidad de llegada:</strong><br>
+            Relación entre el flujo medido en los últimos ciclos y la capacidad del acceso.</li>
+          <li><strong>3. Restricciones duras de seguridad:</strong><br>
+            El ajuste solo redistribuye tiempo dentro del ciclo fijo y respeta estrictamente los verdes mínimos de la Tabla 1-8 de CIEMSA (20 s en `S1`, 9 s en `S2`, 10 s en `S3`, 9 s en `S4`).</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>Regla de Decisión Automática (Lógica Difusa Mamdani)</h3>
+        <h3>Matriz de Reglas Propuesta (Controlador Mamdani)</h3>
         <table>
           <thead>
             <tr>
-              <th>Situación al ponerse en amarillo \ Nivel de tránsito</th>
-              <th>Poco tránsito</th>
-              <th>Tránsito normal</th>
-              <th>Mucho tránsito</th>
+              <th>Cola residual al fin de verde \ Flujo</th>
+              <th>Flujo Bajo</th>
+              <th>Flujo Medio</th>
+              <th>Flujo Alto</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Se vació toda la fila</strong> (0 a 2 autos)</td>
-              <td><span class="los los-D">Ceder 10 s a otra calle</span></td>
-              <td><span class="los los-D">Ceder 5 s a otra calle</span></td>
-              <td><span class="los los-A">Mantener igual</span></td>
+              <td><strong>Sin cola residual</strong> (0 a 2 veh/carril)</td>
+              <td><span class="los los-D">Reducir -10 s</span></td>
+              <td><span class="los los-D">Reducir -5 s</span></td>
+              <td><span class="los los-A">Mantener (0 s)</span></td>
             </tr>
             <tr>
-              <td><strong>Quedó algo de fila</strong> (3 a 8 autos)</td>
-              <td><span class="los los-A">Mantener igual</span></td>
-              <td><span class="los los-E">Sumar +8 s de verde</span></td>
-              <td><span class="los los-E">Sumar +8 s de verde</span></td>
+              <td><strong>Cola moderada</strong> (3 a 8 veh/carril)</td>
+              <td><span class="los los-A">Mantener (0 s)</span></td>
+              <td><span class="los los-E">Extender +8 s</span></td>
+              <td><span class="los los-E">Extender +8 s</span></td>
             </tr>
             <tr>
-              <td><strong>Fila larga atrapada</strong> (más de 8 autos / accidente)</td>
-              <td><span class="los los-E">Sumar +8 s de verde</span></td>
-              <td><span class="los los-F">Prioridad: +16 s de verde</span></td>
-              <td><span class="los los-F">Prioridad: +16 s de verde</span></td>
+              <td><strong>Cola severa / Bloqueo</strong> (&gt; 8 veh/carril)</td>
+              <td><span class="los los-E">Extender +8 s</span></td>
+              <td><span class="los los-F">Extender +16 s</span></td>
+              <td><span class="los los-F">Extender +16 s</span></td>
             </tr>
           </tbody>
         </table>
@@ -488,37 +488,37 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 6: FIDELIDAD DE LA SIMULACION ==================== -->
+  <!-- ==================== TAB 6: CALIBRACION DEL MODELO ==================== -->
   <section class="tab" id="tab-validacion">
-    <h2>¿Por qué podemos confiar en los números de esta simulación?</h2>
-    <p class="subtitle">Antes de proponer cualquier cambio en los semáforos, comprobamos que la simulación reproduzca exactamente los 3.500 vehículos por hora que midió CIEMSA en cada giro.</p>
+    <h2>Calibración y Validación del Modelo de Simulación</h2>
+    <p class="subtitle">Verificación de que el modelo reproduce los flujos medidos por CIEMSA en las 12 maniobras antes de evaluar modificaciones de tiempos.</p>
 
     <div class="grid grid-2">
       <div class="card">
-        <h3>Cuidados que tomamos para que la prueba sea realista</h3>
-        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:11px;">
-          <li><strong>Llegadas naturales (en ráfagas, no como un reloj):</strong> En la vida real los autos no llegan exactamente uno cada 3 segundos; a veces llegan 8 juntos y luego hay un hueco. Simulamos ese comportamiento natural en cada acceso.</li>
-          <li><strong>Camiones y ómnibus donde realmente están:</strong> Un camión pesado tarda casi un 40 % más que un auto en arrancar y cruzar. Respetamos el porcentaje exacto de camiones de cada maniobra (por ejemplo, el 23,6 % de pesados que viene desde Montevideo).</li>
-          <li><strong>Simulación en régimen real (sin arrancar con las calles vacías):</strong> Cargamos el cruce durante 15 minutos previos antes de empezar a tomar el tiempo de la hora de estudio (13:00 a 14:00 hs).</li>
-          <li><strong>Promedio de 10 corridas distintas:</strong> Cada plan se probó 10 veces con distintas secuencias de llegada de vehículos para asegurar que la mejora no sea casualidad.</li>
+        <h3>Parámetros metodológicos adoptados</h3>
+        <ul style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:11px;">
+          <li><strong>Arribos estocásticos (Poisson):</strong> Tiempos entre llegadas exponenciales por cada bloque de 15 minutos (`period="exp(λ)"`).</li>
+          <li><strong>Composición vehicular por maniobra:</strong> Proporción exacta de motos, autos, buses, camiones livianos y pesados según el conteo manual de CIEMSA.</li>
+          <li><strong>Flujo de saturación medido en el simulador:</strong> Se midió la tasa de descarga de cada carril en SUMO (`1.933` a `2.078` UVE/h/carril en rectos) para que el cálculo de Webster utilice la misma capacidad física que la simulación.</li>
+          <li><strong>Calentamiento de 15 min y Números Aleatorios Comunes:</strong> Se simulan 900 s previos sin medir y luego 3.600 s de medición con las mismas 10 semillas en todos los escenarios.</li>
         </ul>
       </div>
 
       <div class="card">
-        <h3>Comparación Maniobra por Maniobra: Aforo de CIEMSA vs. Simulación</h3>
-        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:10px;">
-          En ingeniería vial se usa el indicador <strong>GEH</strong> para medir si una simulación refleja la realidad: un valor <strong>menor a 5,0</strong> se considera excelente. En nuestro modelo, las 12 maniobras dan <strong>menos de 0,7</strong>:
+        <h3>Validación por Maniobra: Conteo CIEMSA vs. Simulación (Escenario A)</h3>
+        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:10px;">
+          Estadístico <strong>GEH</strong> (criterio de aceptación vial: <strong>GEH &lt; 5,0</strong> en al menos el 85 % de las maniobras; aquí todas dan <strong>&lt; 0,7</strong>):
         </p>
         <div style="max-height:310px;overflow-y:auto;">
           <table id="geh-table">
             <thead>
               <tr>
                 <th>#</th>
-                <th>Movimiento</th>
-                <th class="num">Medido por CIEMSA</th>
-                <th class="num">En nuestra Simulación</th>
-                <th class="num">% Camiones y Buses</th>
-                <th class="num">Desvío (GEH)</th>
+                <th>Maniobra</th>
+                <th class="num">Aforo CIEMSA</th>
+                <th class="num">Simulado (Media)</th>
+                <th class="num">% Pesados</th>
+                <th class="num">Estadístico GEH</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -528,35 +528,35 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 7: CONSULTAS PARA CIEMSA ==================== -->
+  <!-- ==================== TAB 7: CONSULTAS TECNICAS ==================== -->
   <section class="tab" id="tab-preguntas">
-    <h2>Consultas para Alinear con el Equipo de CIEMSA</h2>
-    <p class="subtitle">Preguntas puntuales sobre cómo trabaja hoy el controlador en la calle para afinar aún más el modelo.</p>
+    <h2>Consultas Técnicas para Alinear con CIEMSA</h2>
+    <p class="subtitle">Puntos específicos sobre la programación del controlador y disponibilidad de datos para las siguientes etapas.</p>
 
     <div class="grid grid-2">
       <div class="card">
-        <h3>Sobre el funcionamiento actual del semáforo</h3>
-        <ol style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:12px;">
-          <li><strong>¿A dónde van los segundos que sobran cuando una calle secundaria queda vacía?</strong><br>
-            Cuando en Camino de los Horneros o en los giros dejan de pasar autos y el verde corta antes de su máximo, ¿esos segundos libres <strong>se le suman inmediatamente al verde de la Ruta Interbalnearia</strong> manteniendo el ciclo de 150 s, o el ciclo total se hace más corto?</li>
-          <li><strong>¿Las fases de Horneros (Etapas 3 y 4) duran siempre 30 s por los peatones?</strong><br>
-            En la planilla figura <em>"pasivo hasta fin de etapa = 30"</em> junto al cruce peatonal. ¿Significa que esas dos fases duran siempre 30 segundos fijos aunque no haya autos ni peatones, o cortan antes si no hay demanda?</li>
-          <li><strong>¿El ciclo de 150 s se puede modificar o es fijo por coordinación?</strong><br>
-            Vimos que a las 13:00 hs el ciclo ideal para este cruce solo sería de <strong>129 s</strong>, pero también calculamos la mejora manteniendo los <strong>150 s</strong> actuales. ¿Hay margen para tocar el ciclo o debe mantenerse en 150 s por los cruces vecinos?</li>
+        <h3>Sobre la lógica del controlador en calle</h3>
+        <ol style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:12px;">
+          <li><strong>Confirmación del retorno de verde sobrante a `S1` (Ruta):</strong><br>
+            En nuestro escenario base (`A`) asumimos que cuando `S2`, `S3` y `S4` cortan antes por falta de vehículos, todo ese tiempo se suma a `S1` manteniendo fijo el ciclo de 150 s. ¿El controlador en calle opera exactamente así, o qué brecha (gap) utiliza para cortar?</li>
+          <li><strong>Comportamiento de `S3` y `S4` con los cruces peatonales:</strong><br>
+            En la planilla figura <em>"pasivo hasta fin de etapa = 30"</em> en los cruces peatonales. ¿Esos 30 s solo se fuerzan cuando alguien presiona la botonera peatonal, o limitan el corte temprano de `S3` y `S4`?</li>
+          <li><strong>Restricción de coordinación arterial (150 s):</strong><br>
+            ¿El ciclo de 150 s debe mantenerse fijo obligatoriamente por coordinación con otros cruces de la Ruta Interbalnearia, o existe flexibilidad para evaluar ciclos más cortos (como los 129 s de Webster)?</li>
         </ol>
       </div>
 
       <div class="card">
-        <h3>Sobre datos de campo y cámaras</h3>
-        <ol start="4" style="padding-left:18px;color:#cbd5e1;font-size:0.92rem;display:grid;gap:12px;">
-          <li><strong>¿Qué sensores tiene instalados hoy este cruce?</strong><br>
-            ¿Usa espiras bajo el pavimento, cámaras o radar, y en qué carriles están puestos? ¿El equipo guarda historial de cuántos segundos duró realmente cada luz verde?</li>
-          <li><strong>¿Qué equivalencia usan para los camiones y qué capacidad por carril manejan?</strong><br>
-            Para usar exactamente el mismo criterio que usa CIEMSA en sus planillas de diseño.</li>
-          <li><strong>Tabla adicional en el Excel de conteo (maniobras hasta la 18):</strong><br>
-            En la parte derecha de la planilla de febrero 2024 aparece un cuadro con maniobras numeradas hasta la 18. ¿A qué movimientos corresponden esos números adicionales?</li>
-          <li><strong>¿Podemos contar con un video corto (15 a 30 min) de la cámara de este cruce?</strong><br>
-            Nos permitiría correr el conteo automático directamente sobre Ruta Interbalnearia y Camino de los Horneros y mostrárselos funcionando en su propia intersección.</li>
+        <h3>Sobre sensores, parámetros de diseño y cámaras</h3>
+        <ol start="4" style="padding-left:18px;color:#cbd5e1;font-size:0.9rem;display:grid;gap:12px;">
+          <li><strong>Ubicación de detectores y logs de fases:</strong><br>
+            ¿Qué tipo de detección tiene instalada la intersección (espiras, cámara o radar) y a qué distancia de la línea de detención? ¿El controlador registra un histórico de los verdes efectivos reales de cada ciclo?</li>
+          <li><strong>Factores de equivalencia (UVE) y saturación usados por CIEMSA:</strong><br>
+            ¿Qué valores de equivalencia para camiones/buses y qué flujo de saturación por carril utilizan habitualmente en sus estudios?</li>
+          <li><strong>Tabla derecha del Excel de aforo (maniobras hasta la 18):</strong><br>
+            En la planilla de conteo aparece a la derecha un cuadro adicional con maniobras numeradas hasta la 18. ¿A qué movimientos o desglose corresponde?</li>
+          <li><strong>Video de cámara en Ruta Interbalnearia y Horneros:</strong><br>
+            ¿Sería posible contar con una grabación de 15 a 30 minutos de este cruce (u otro similar de CIEMSA) para calibrar y validar el módulo de conteo por visión computacional directamente allí?</li>
         </ol>
       </div>
     </div>
@@ -576,35 +576,31 @@ document.querySelectorAll('#tabs button').forEach(btn => {
   });
 });
 
-// Nombres amigables para los escenarios
+// Nombres claros y técnicos para los escenarios
 const FRIENDLY_NAMES = {
-  'A_fijo': {
-    code: 'Plan 5 Fijo (Tabla)',
-    title: 'Plan 5 actual con tiempos fijos de la tabla (50/21/30/30 s)',
-  },
-  'A_pasivo': {
-    code: 'Plan 5 (Peatonal 30 s)',
-    title: 'Plan 5 dejando fijos 30 s en Horneros por peatones',
-  },
-  'A_sumo': {
-    code: 'Plan 5 (Ciclo libre)',
-    title: 'Plan 5 con sensores acortando el ciclo (sin coordinación)',
-  },
   'A': {
-    code: 'Plan 5 + Sensores (Ruta)',
-    title: 'Plan 5 con sensores dando todo el tiempo sobrante a la Ruta',
-  },
-  'B': {
-    code: 'Optimizado 150 s (Fijo)',
-    title: 'Propuesta Webster manteniendo el ciclo de 150 s (tiempos fijos)',
-  },
-  'C': {
-    code: 'Optimizado 129 s (Fijo)',
-    title: 'Propuesta Webster con ciclo óptimo de 129 s (tiempos fijos)',
+    code: 'A — Plan 5 Actual (Actuado 150 s)',
+    title: 'Base actual: S2-S4 cortan por hueco y ceden el sobrante a la Ruta',
   },
   'C_act': {
-    code: 'Optimizado 129 s + Sensores',
-    title: 'Propuesta Webster 129 s combinada con sensores',
+    code: 'C_act — Webster 129 s + Actuado',
+    title: 'Ciclo óptimo de Webster (129 s) combinado con corte por sensores',
+  },
+  'B': {
+    code: 'B — Webster 150 s (Tiempos fijos)',
+    title: 'Mantiene el ciclo de 150 s con verdes fijos calculados por Webster (76/17/26/12 s)',
+  },
+  'C': {
+    code: 'C — Webster 129 s (Tiempos fijos)',
+    title: 'Ciclo óptimo de 129 s con verdes fijos de Webster (63/15/22/10 s)',
+  },
+  'A_pasivo': {
+    code: 'A_pasivo — Si S3 y S4 quedan fijos 30 s',
+    title: 'Qué pasa si Horneros Norte y Sur no cortan antes (30 s fijos por peatones)',
+  },
+  'A_fijo': {
+    code: 'A_fijo — Si todo el Plan 5 queda fijo',
+    title: 'Qué pasa si fallan los sensores y corre a tiempos fijos de tabla (50/21/30/30 s)',
   },
 };
 
@@ -613,18 +609,18 @@ const FRIENDLY_NAMES = {
   const tbody = document.querySelector('#geh-table tbody');
   const gehData = DATA.exp.escenarios['A'].validacion_geh.por_maniobra;
   const labels = {
-    1: 'Ruta (desde Montevideo) → dobla a Horneros Norte',
-    2: 'Ruta (desde Montevideo) → sigue recto al Este',
-    3: 'Ruta (desde Montevideo) → dobla a Horneros Sur',
-    4: 'Ruta (desde el Este) → dobla a Horneros Sur',
-    5: 'Ruta (desde el Este) → sigue recto a Montevideo',
-    6: 'Ruta (desde el Este) → dobla a Horneros Norte',
-    7: 'Horneros Norte → dobla a Ruta al Este',
-    8: 'Horneros Norte → sigue recto a Horneros Sur',
-    9: 'Horneros Norte → dobla a Ruta a Montevideo',
-    10: 'Horneros Sur → dobla a Ruta a Montevideo',
-    11: 'Horneros Sur → sigue recto a Horneros Norte',
-    12: 'Horneros Sur → dobla a Ruta al Este',
+    1: 'Oeste → Norte (Ruta desde Mdeo dobla a Horneros N)',
+    2: 'Oeste → Este (Ruta desde Mdeo sigue recto al Este)',
+    3: 'Oeste → Sur (Ruta desde Mdeo dobla a Horneros S)',
+    4: 'Este → Sur (Ruta desde el Este dobla a Horneros S)',
+    5: 'Este → Oeste (Ruta desde el Este sigue recto a Mdeo)',
+    6: 'Este → Norte (Ruta desde el Este dobla a Horneros N)',
+    7: 'Norte → Este (Horneros N dobla a Ruta al Este)',
+    8: 'Norte → Sur (Horneros N sigue recto a Horneros S)',
+    9: 'Norte → Oeste (Horneros N dobla a Ruta a Mdeo)',
+    10: 'Sur → Oeste (Horneros S dobla a Ruta a Mdeo)',
+    11: 'Sur → Norte (Horneros S sigue recto a Horneros N)',
+    12: 'Sur → Este (Horneros S dobla a Ruta al Este)',
   };
   const heavyPct = {1: 6.5, 2: 23.6, 3: 0.0, 4: 0.0, 5: 17.0, 6: 2.1, 7: 7.1, 8: 4.7, 9: 12.7, 10: 18.2, 11: 13.0, 12: 11.1};
   Object.keys(gehData).forEach(m => {
@@ -636,15 +632,15 @@ const FRIENDLY_NAMES = {
       <td class="num">${r.observado_veh_h} veh/h</td>
       <td class="num">${r.simulado_media_veh_h.toFixed(0)} veh/h</td>
       <td class="num">${heavyPct[m].toFixed(1)} %</td>
-      <td class="num"><span class="los los-A">Excelente (${r.geh.toFixed(2)})</span></td>
+      <td class="num"><span class="los los-A">${r.geh.toFixed(2)} (&lt; 5,0)</span></td>
     `;
     tbody.appendChild(tr);
   });
 })();
 
-// 2. Barras de repartos y tabla de escenarios
+// 2. Barras de repartos y tabla de escenarios (con A como referencia principal)
 (function renderScenarios() {
-  const order = ['A_fijo', 'A_pasivo', 'B', 'C', 'A', 'C_act'];
+  const order = ['A', 'C_act', 'B', 'C', 'A_pasivo', 'A_fijo'];
   const barsDiv = document.getElementById('splits-bars');
   const tbody = document.querySelector('#scenarios-table tbody');
 
@@ -658,15 +654,15 @@ const FRIENDLY_NAMES = {
     const row = document.createElement('div');
     row.style.marginBottom = '14px';
     row.innerHTML = `
-      <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;">
         <span><strong>${fn.code}</strong> — ${fn.title}</span>
-        <span style="color:var(--muted)">Ciclo: <strong>${c.toFixed(0)} s</strong> · Demora promedio: <strong>${s.demora_media_s.mean.toFixed(1)} s</strong> (Nivel ${s.los})</span>
+        <span style="color:var(--muted)">Ciclo: <strong>${c.toFixed(0)} s</strong> · Demora: <strong>${s.demora_media_s.mean.toFixed(1)} s/veh</strong> (LOS ${s.los})</span>
       </div>
       <div class="stage-bar" style="width:${Math.min(100, (c / 150) * 100)}%">
-        <div class="st-S1" style="width:${(vm.S1/c)*100}%">Ruta: ${vm.S1.toFixed(0)} s</div>
-        <div class="st-S2" style="width:${(vm.S2/c)*100}%">Giros: ${vm.S2.toFixed(0)} s</div>
-        <div class="st-S3" style="width:${(vm.S3/c)*100}%">Horneros N: ${vm.S3.toFixed(0)} s</div>
-        <div class="st-S4" style="width:${(vm.S4/c)*100}%">Sur: ${vm.S4.toFixed(0)} s</div>
+        <div class="st-S1" style="width:${(vm.S1/c)*100}%">S1: ${vm.S1.toFixed(0)} s</div>
+        <div class="st-S2" style="width:${(vm.S2/c)*100}%">S2: ${vm.S2.toFixed(0)} s</div>
+        <div class="st-S3" style="width:${(vm.S3/c)*100}%">S3: ${vm.S3.toFixed(0)} s</div>
+        <div class="st-S4" style="width:${(vm.S4/c)*100}%">S4: ${vm.S4.toFixed(0)} s</div>
         <div class="st-IG" style="width:${(ig/c)*100}%">19 s</div>
       </div>
     `;
@@ -679,7 +675,7 @@ const FRIENDLY_NAMES = {
       <td class="num">${c.toFixed(0)} s</td>
       <td class="num"><strong>${vm.S1.toFixed(0)} / ${vm.S2.toFixed(0)} / ${vm.S3.toFixed(0)} / ${vm.S4.toFixed(0)} s</strong></td>
       <td class="num"><strong>${s.demora_media_s.mean.toFixed(1)} s</strong></td>
-      <td><span class="los los-${s.los}">Nivel ${s.los}</span></td>
+      <td><span class="los los-${s.los}">LOS ${s.los}</span></td>
       <td class="num">${s.tiempo_viaje_s.mean.toFixed(1)} s</td>
       <td class="num">${s.cola_max_m.mean.toFixed(0)} m</td>
       <td class="num">${s.combustible_l.mean.toFixed(0)} L/h</td>
@@ -691,34 +687,39 @@ const FRIENDLY_NAMES = {
   const ptbody = document.querySelector('#paired-table tbody');
   const friendlyPairs = [
     {
-      base: 'A_fijo', alt: 'B',
-      title: 'Plan 5 Fijo de tabla → Propuesta Optimizada 150 s (Fijo)',
-      sub: 'Solo redistribuyendo los verdes dentro de los mismos 150 s actuales',
-      note: 'Elimina el embotellamiento',
+      base: 'A', alt: 'C_act',
+      title: 'Plan 5 Actuado (A) → Webster 129 s + Actuado (C_act)',
+      sub: 'Ambos con sensores y retorno a Ruta, bajando el ciclo de 150 s a 129 s',
+      note: 'Menor espera en Horneros',
+      badge: 'los-A',
+    },
+    {
+      base: 'A', alt: 'C',
+      title: 'Plan 5 Actuado (A) → Webster 129 s Fijo (C)',
+      sub: 'El plan fijo de 129 s queda solo 3,5 s por encima del actuado actual sin usar sensores',
+      note: 'Respaldo fijo sin sensores',
+      badge: 'los-D',
+    },
+    {
+      base: 'A', alt: 'B',
+      title: 'Plan 5 Actuado (A) → Webster 150 s Fijo (B)',
+      sub: 'Mismos repartos (~76 s vs ~80 s en Ruta), pero B no corta antes cuando hay huecos',
+      note: 'Valida repartos de A',
+      badge: 'los-D',
     },
     {
       base: 'A_pasivo', alt: 'B',
-      title: 'Plan 5 con Horneros fijo 30 s → Propuesta Optimizada 150 s',
-      sub: 'Ajustando el verde de Horneros a su demanda real',
-      note: 'Gran mejora en la Ruta',
+      title: 'Si Horneros queda fijo 30 s (A_pasivo) → Topes de Webster 150 s (B)',
+      sub: 'Evita la saturación de la Ruta si S3 y S4 no cortan antes',
+      note: 'Evita colapso en Ruta',
+      badge: 'los-A',
     },
     {
-      base: 'A_sumo', alt: 'C_act',
-      title: 'Plan 5 con sensores (ciclo libre) → Optimizado 129 s con sensores',
-      sub: 'Dándole a la Ruta el verde que necesita antes de cortar',
-      note: 'Reduce casi a la mitad la espera',
-    },
-    {
-      base: 'C', alt: 'C_act',
-      title: 'Optimizado 129 s Fijo → Optimizado 129 s con sensores',
-      sub: 'Beneficio adicional de sumar sensores al plan de Webster',
-      note: 'Mejora adicional comprobada',
-    },
-    {
-      base: 'A', alt: 'C_act',
-      title: 'Plan 5 con sensores (150 s) → Optimizado 129 s con sensores',
-      sub: 'Ambos dando el tiempo sobrante a la Ruta, pero con ciclo más ágil',
-      note: 'Menor espera general (41,4 s)',
+      base: 'A_fijo', alt: 'B',
+      title: 'Si fallan los sensores (A_fijo) → Topes de Webster 150 s (B)',
+      sub: 'Comparación pura a tiempos fijos (50/21/30/30 vs 76/17/26/12)',
+      note: 'Corrige topes de tabla',
+      badge: 'los-A',
     },
   ];
   friendlyPairs.forEach(fp => {
@@ -726,19 +727,21 @@ const FRIENDLY_NAMES = {
     const sa = DATA.exp.escenarios[fp.alt].demora_media_s.mean;
     const diff = sa - sb;
     const pct = 100 * diff / sb;
+    const sign = diff > 0 ? '+' : '';
+    const color = diff <= 0 ? 'var(--ok)' : 'var(--muted)';
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${fp.title}</strong><br><span style="color:var(--muted);font-size:0.8rem">${fp.sub}</span></td>
-      <td class="num" style="color:var(--ok);font-weight:700">${diff.toFixed(1)} s por auto</td>
-      <td class="num" style="color:var(--ok);font-weight:700">${pct.toFixed(1)} %</td>
-      <td><span class="los los-A">${fp.note}</span></td>
+      <td class="num" style="color:${color};font-weight:700">${sign}${diff.toFixed(1)} s/veh</td>
+      <td class="num" style="color:${color};font-weight:700">${sign}${pct.toFixed(1)} %</td>
+      <td><span class="los ${fp.badge}">${fp.note}</span></td>
     `;
     ptbody.appendChild(tr);
   });
 })();
 
-// 3. Desglose interactivo por acceso
-const scOrder = ['A_fijo', 'A_pasivo', 'B', 'C', 'A', 'C_act'];
+// 3. Desglose interactivo por acceso (arranca en A)
+const scOrder = ['A', 'C_act', 'B', 'C', 'A_pasivo', 'A_fijo'];
 function selectApproachScenario(scKey) {
   document.querySelectorAll('#approach-selector button').forEach(b => {
     b.classList.toggle('active', b.dataset.sc === scKey);
@@ -753,13 +756,13 @@ function selectApproachScenario(scKey) {
     card.innerHTML = `
       <div class="kpi-title">${d.label}</div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin:8px 0;">
-        <div class="kpi-val">${d.demora_media_s.mean.toFixed(1)} <span style="font-size:0.95rem;font-weight:500">s de espera</span></div>
-        <span class="los los-${d.los}">Nivel ${d.los}</span>
+        <div class="kpi-val">${d.demora_media_s.mean.toFixed(1)} <span style="font-size:0.95rem;font-weight:500">s/veh</span></div>
+        <span class="los los-${d.los}">LOS ${d.los}</span>
       </div>
       <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">
       <div style="font-size:0.88rem;display:grid;gap:5px;color:#cbd5e1;">
-        <div>Autos esperando en promedio: <strong>${d.cola_media_veh.mean.toFixed(1)} vehículos</strong></div>
-        <div>Fila más larga registrada: <strong>${d.cola_max_veh.mean.toFixed(0)} vehículos (${d.cola_max_m.mean.toFixed(0)} metros)</strong></div>
+        <div>Cola promedio: <strong>${d.cola_media_veh.mean.toFixed(1)} veh</strong></div>
+        <div>Cola máxima: <strong>${d.cola_max_veh.mean.toFixed(0)} veh (${d.cola_max_m.mean.toFixed(0)} m)</strong></div>
       </div>
     `;
     container.appendChild(card);
@@ -775,7 +778,7 @@ function selectApproachScenario(scKey) {
     b.onclick = () => selectApproachScenario(k);
     sel.appendChild(b);
   });
-  selectApproachScenario('B');
+  selectApproachScenario('A');
 })();
 
 // 4. Tabla de validación CV (primeros 318 s: CV vs Manual)
