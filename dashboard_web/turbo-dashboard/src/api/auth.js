@@ -3,7 +3,7 @@ import { USE_DUMMY_DATA, fakeDelay, post } from "./client";
 const LOGIN_ENDPOINT = "/api/login"; // replace with your real endpoint
 
 // Dummy credentials, only used while USE_DUMMY_DATA is true.
-const DUMMY_USER = { email: "mamon", password: "123" };
+const DUMMY_USER = { email: "user", password: "123" };
 
 export async function login({ email, password }) {
   if (USE_DUMMY_DATA) {
