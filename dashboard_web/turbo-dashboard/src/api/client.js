@@ -1,15 +1,3 @@
-// Shared request code
-
-/****** mamoneadas ******/
-export const USE_DUMMY_DATA = true;
-export const fakeDelay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-/****** mamoneadas ******/
-
-let authToken = null;
-// Call after successful login. Every later request sends token.
-export function setAuthToken(token) {
-  authToken = token;
-}
 
 /****** Abstract http request function ******/
 async function send(method, path, body) {

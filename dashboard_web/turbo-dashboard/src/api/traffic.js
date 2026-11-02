@@ -1,4 +1,8 @@
-import { USE_DUMMY_DATA, fakeDelay, get } from "./client";
+import { get } from "./client";
+
+/****** mamoneadas ******/
+const fakeDelay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+/****** mamoneadas ******/
 
 const ENDPOINTS = {
   traffic: "/api/traffic", // replace with your real endpoints
@@ -29,13 +33,10 @@ const DUMMY_SIMULATED = makeDummy({ cycle: 120, green: 55, factor: 1.04 });
 /* ---- Requests ----------------------------------------------------- */
 
 async function load(endpoint, dummyRows) {
-  if (USE_DUMMY_DATA) {
     await fakeDelay(500 + Math.random() * 600);
     return dummyRows;
-  }
-  const data = await get(endpoint);
-  // If your API wraps the rows, e.g. { data: [...] }, return data.data here.
-  return data;
+  // const data = await get(endpoint);
+  // return data;
 }
 
 export const fetchTraffic = () => load(ENDPOINTS.traffic, DUMMY_TRAFFIC);
