@@ -1,0 +1,15 @@
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/DTO/LoginRequest.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/MyJavaAppApplication.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/security/CorsConfig.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/security/JwtAuthenticationFilter.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/security/JwtService.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/security/PasswordConfig.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/security/SecurityConfig.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/user/User.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/user/UserController.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/user/UserRepository.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/example/demo/user/UserService.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/exceptions/CreateUserException.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/exceptions/GlobalExceptionHandler.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/exceptions/InvalidToken.java
+/home/mauro/Documents/Proj/SpringBoot-Login/demo/src/main/java/com/exceptions/LoginException.java
