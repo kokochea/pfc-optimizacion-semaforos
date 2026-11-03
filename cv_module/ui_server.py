@@ -11,16 +11,19 @@ MJPEG y la pagina (ui/index.html) consulta /api/state para los contadores.
 import argparse
 import json
 import os
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-import cv2
-
-from maneuver_counter import ManeuverCounter, load_config, save_config
-
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_VENV_PY = os.path.join(BASE_DIR, "venv", "bin", "python")
+if os.path.isfile(_VENV_PY) and os.path.realpath(sys.executable) != os.path.realpath(_VENV_PY):
+    os.execv(_VENV_PY, [_VENV_PY, os.path.abspath(__file__), *sys.argv[1:]])
+
+import cv2  # noqa: E402
+from maneuver_counter import ManeuverCounter, load_config, save_config  # noqa: E402
 
 
 class Runner:
@@ -167,13 +170,17 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--video", required=True, help="Ruta del video (no se versiona)")
+    ap.add_argument("--video", default="57.mp4", help="Ruta del video (si no se indica, busca 57.mp4 automaticamente)")
     ap.add_argument("--config", default=os.path.join(BASE_DIR, "configs", "video57.json"))
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
 
-    cfg = load_config(a.config)
-    Handler.runner = Runner(ManeuverCounter(cfg, a.video), a.config)
+    cfg_path = a.config
+    if not os.path.isfile(cfg_path) and os.path.isfile(os.path.join(BASE_DIR, cfg_path)):
+        cfg_path = os.path.join(BASE_DIR, cfg_path)
+    cfg = load_config(cfg_path)
+    Handler.runner = Runner(ManeuverCounter(cfg, a.video), cfg_path)
+    ThreadingHTTPServer.allow_reuse_address = True
     server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     print(f"Interfaz en http://localhost:{a.port}   (Ctrl+C para salir)")
     try:

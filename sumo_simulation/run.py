@@ -27,6 +27,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _p in ("/usr/lib/python3/dist-packages", "/usr/share/sumo/tools"):
+    if os.path.isdir(_p) and _p not in sys.path:
+        sys.path.append(_p)
 import config  # noqa: E402
 from core_logic.intersection import APPROACHES, MANEUVERS, STAGES, TL_ID  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
