@@ -29,4 +29,8 @@ public class DataRowService {
         return drRepository.findById(id).orElseThrow(() -> new NoDataFoundException("No data found for the specified date/hour"));
     }
 
+    public List<String> getSources(){
+        return drRepository.findDistinctSources();
+    }
+    
 }

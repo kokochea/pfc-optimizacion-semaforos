@@ -25,7 +25,7 @@ export default function DataTable({ rows, allRows }) {
         <tbody>
           {rows.map((row, i) => (
             <tr
-              key={row.id ?? i}
+              key={`${row.id.recordDate}-${row.id.hour}-${row.id.source}`}
               className="border-b border-zinc-100 transition-colors last:border-b-0 even:bg-zinc-50/70 hover:bg-amber-50"
             >
               {columns.map((key) => (
