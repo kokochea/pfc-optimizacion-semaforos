@@ -1,6 +1,7 @@
 
 /****** Abstract http request function ******/
 async function send(method, path, body) {
+  const authToken = sessionStorage.getItem("authToken"); 
   const response = await fetch(path, {
     method,
     headers: {

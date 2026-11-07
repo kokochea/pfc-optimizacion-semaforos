@@ -33,4 +33,14 @@ public class GlobalExceptionHandler {
                 return ResponseEntity.status(400).body(body);   
         }
 
+        @ExceptionHandler(NoDataFoundException.class)
+        public ResponseEntity<Map<String,Object>> handleNoDataFoundException(NoDataFoundException ex){
+                Map<String,Object> body = new HashMap<>();
+                body.put("timestamp", LocalDateTime.now());
+                body.put("status",HttpStatus.NOT_FOUND.value());
+                body.put("error", HttpStatus.NOT_FOUND.getReasonPhrase());
+                body.put("message", ex.getMessage());
+                return ResponseEntity.status(404).body(body);   
+        }
+
 }

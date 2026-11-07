@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fetchSimulatedTraffic, fetchTraffic } from "../api/traffic";
+import { fetchTraffic } from "../api/traffic";
 import { Button, DataCard, DayPicker, TrafficSignal } from "../components";
 import { getDays } from "../lib/tableUtils";
 
