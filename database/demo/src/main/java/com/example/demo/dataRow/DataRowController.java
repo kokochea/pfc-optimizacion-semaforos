@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.DTO.DataSaveRequest;
 import com.example.demo.DTO.InquiryRequest;
 import com.exceptions.NoDataFoundException;
 
@@ -45,4 +46,8 @@ public class DataRowController {
         return ResponseEntity.ok(res);
     }
 
+    @PostMapping ("/save")
+    public ResponseEntity<DataRow> save(@RequestBody DataSaveRequest request) {
+        return ResponseEntity.ok(drService.dataSave(request));
+    }
 }

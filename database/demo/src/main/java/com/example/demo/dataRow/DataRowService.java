@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.example.demo.DTO.DataSaveRequest;
 import com.exceptions.NoDataFoundException;
 
 @Service
@@ -32,5 +33,18 @@ public class DataRowService {
     public List<String> getSources(){
         return drRepository.findDistinctSources();
     }
-    
+
+    public DataRow dataSave(DataSaveRequest req) { // TODO: Ver si es necesario agregar algun checkeo extra
+        DataRow row = new DataRow();
+        row.setId(new TimeSlotId(req.getRecordDate(), req.getHour(), req.getSource().strip()));
+        row.setAvgWait(req.getAvgWait());
+        row.setVolume(req.getVolume());
+        row.setCycleLen(req.getCycleLen());
+        row.setM0(req.getM0());
+        row.setM1(req.getM1());
+        row.setM2(req.getM2());
+        row.setM3(req.getM3());
+        row.setM4(req.getM4());
+        return drRepository.save(row);
+    }
 }
