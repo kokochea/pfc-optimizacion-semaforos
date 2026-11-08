@@ -2,7 +2,7 @@
 
 Simulación microscópica en **SUMO** de la intersección **Ruta Interbalnearia y Camino de los Horneros (`RIB_Horneros`)** con demanda real de **13:00–14:00 hs** (aforo manual CIEMSA feb-2024, llegadas Poisson + calentamiento de 15 min) y comparación estadística entre el **Plan 5 vigente de CIEMSA** y los planes optimizados por el método de **Webster** (`core_logic/webster.py`).
 
----
+
 
 ## Estructura de la carpeta
 
