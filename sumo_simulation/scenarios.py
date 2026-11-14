@@ -6,6 +6,12 @@ import os
 
 import config
 from controllers.coordinated_actuated import CoordinatedActuated
+from controllers.mamdani import MamdaniSplits, MartinV0
+from core_logic.intersection import PLAN5_GREENS, STAGES
+
+WEBSTER_150 = {"S1": 76, "S2": 17, "S3": 26, "S4": 12}
+PASSIVE = ("S2", "S3", "S4")          # S2-S4 duran exactamente su verde -> tiempos fijos
+PLAN5_MAX = {st.sid: st.max_green for st in STAGES}
 
 P = config.PLANS_DIR
 
@@ -53,6 +59,36 @@ SCENARIOS = {
     },
 }
 
+SCENARIOS.update({
+    # ---- Mamdani (docs/DISENO_MAMDANI.md) ----
+    "A_traci": {
+        "label": "Plan 5 actuado ejecutado por el controlador de Mamdani (control, sin Mamdani)",
+        "desc": "Igual que A, pero con MamdaniSplits(adapt=False): verifica que el ejecutor no cambia nada.",
+        "controller": lambda: MamdaniSplits(150, PLAN5_GREENS, hi={"S1": 131, **{s: PLAN5_MAX[s] for s in PASSIVE}}, adapt=False),
+    },
+    "B_traci": {
+        "label": "Webster 150 s ejecutado por TraCI (control, sin Mamdani)",
+        "desc": "Mismo plan que B, pero ejecutado por el controlador TraCI que usa Mamdani (verifica que el ejecutor no cambia nada).",
+        "controller": lambda: MamdaniSplits(150, WEBSTER_150, passive=PASSIVE, adapt=False),
+    },
+    "B_mamdani": {
+        "label": "Webster 150 s + Mamdani (ciclo a ciclo)",
+        "desc": "Ciclo fijo 150 s; Mamdani ajusta los repartos de Webster cada ciclo segun cola residual y grado de saturacion.",
+        "controller": lambda: MamdaniSplits(150, WEBSTER_150, passive=PASSIVE),
+    },
+    "A_mamdani": {
+        "label": "Plan 5 coordinado-actuado + Mamdani",
+        "desc": "Como A (S2-S4 cortan por hueco, sobrante a Ruta), con Mamdani ajustando cada ciclo los topes de S2-S4 y el punto de cedencia de S1.",
+        "controller": lambda: MamdaniSplits(150, PLAN5_GREENS, hi={"S1": 131, **{s: PLAN5_MAX[s] for s in PASSIVE}}),
+    },
+    "B_mamdani_v0": {
+        "label": "Webster 150 s + Mamdani version 1 (run_mamdani.py)",
+        "desc": "Primera implementacion (referencia): ajustes acumulativos, cola maxima durante el verde por acceso.",
+        "controller": lambda: MartinV0(),
+    },
+})
+
 MAIN = ["A_fijo", "A_pasivo", "A", "B", "C", "C_act"]
 SENSITIVITY = ["A_sumo", "C_horario"]
+MAMDANI = ["A", "A_traci", "A_mamdani", "B", "B_traci", "B_mamdani", "B_mamdani_v0", "C_act"]
 

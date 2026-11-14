@@ -103,3 +103,74 @@ Los resultados quedan separados en:
 
 - `sumo_simulation/output/mamdani_incidents/`
 - `sumo_simulation/output/webster_incidents/`
+
+---
+
+## Versión 2: Mamdani integrado al banco de experimentos (rama `mamdani-mejoras`)
+
+El controlador se movió a `sumo_simulation/controllers/mamdani.py` (`MamdaniSplits`) y el
+incidente a `sumo_simulation/incidents.py`. Ambos se usan desde `run.py` / `experiments.py`, así
+que Mamdani se compara con 10 semillas contra todas las bases, igual que Webster.
+
+```bash
+python3 sumo_simulation/run.py --escenario B_mamdani --incidente carril_E --seed 1
+python3 sumo_simulation/experiments.py --seeds 10 --escenarios mamdani
+python3 sumo_simulation/experiments.py --seeds 10 --escenarios mamdani --incidente carril_E
+```
+
+### Por qué la versión 1 no mejoraba
+
+1. **Ajustes acumulativos.** Usaba `G(k+1) = G(k) + ΔG` en lugar de `G_Webster + ΔG`. Las etapas
+   sin cola bajaban 10 s por ciclo hasta el mínimo y quedaban ahí: sin incidente la demora media
+   pasaba de 47 s (Webster) a **122 s**, con Horneros Norte en 570 s.
+2. **"Cola residual" mal medida.** Tomaba la cola máxima *durante* el verde (la que se acumuló en
+   el rojo) sumada en todo el acceso, no la que queda al terminar el verde por carril.
+3. **Normalización todo-o-nada.** El sobrante iba entero a una etapa y los recortes vaciaban
+   primero a la menos cargada.
+4. **Incidente no reproducible.** El vehículo `f06_E_a_N_00.10` no existe con los ids actuales de
+   la demanda; el código elegía otro "por cercanía", distinto según el controlador. En la corrida
+   original el bloqueo casi no afectaba (Webster 49,8 s vs 47 s sin incidente).
+
+### Cambios de la versión 2
+
+- Verde objetivo anclado al plan base (`G_base + ΔG*`), con suavizado `G ← G + 0,5 (objetivo − G)`
+  y rango `[−10, +20] s` respecto de la base.
+- **Cola residual** al fin del verde, por carril (carril crítico de la etapa), contando vehículos
+  a menos de 5 m/s dentro de 150 m de la línea de pare (lo que ve una cámara). Con el carril
+  bloqueado el cuello de botella pasa a ser la incorporación en el punto del incidente: la cola
+  avanza a paso de hombre y no aparece si solo se cuentan vehículos detenidos en 100 m.
+- **Grado de saturación** del carril crítico (cruces en el verde / cruces posibles a flujo de
+  saturación) en lugar de una "ocupación" arbitraria. En etapas actuadas se mide contra el tope
+  asignado: si cortan por hueco, el tope está ocioso y se puede ceder a la Ruta.
+- Normalización proporcional: los segundos salen de las etapas con verde ocioso y van a las más
+  saturadas.
+- Solo usa datos medibles en calle; no sabe dónde está el incidente.
+- Incidente reproducible: vehículo propio, siempre en `EW_start_0` a 40 m de la línea, 1800–3000 s.
+
+Controles: `A_traci` y `B_traci` (el mismo ejecutor con Mamdani apagado) dan exactamente lo mismo
+que `A` y `B`.
+
+### Resultados (10 semillas, demora media de la hora medida, s/veh)
+
+| Escenario | Sin incidente | Con incidente (`carril_E`) |
+| --- | ---: | ---: |
+| A — Plan 5 coordinado-actuado | 43,1 ± 1,0 | 258,2 ± 14,7 |
+| **A + Mamdani** | **42,4 ± 0,9** (−1,6 %\*) | **248,9 ± 19,2** (−3,6 %\*) |
+| B — Webster 150 s fijo | 47,1 ± 1,8 | 306,0 ± 21,3 |
+| **B + Mamdani v2** | **45,7 ± 1,0** (−3,0 %\*) | **250,8 ± 18,3** (−18,0 %\*) |
+| B + Mamdani v1 (versión anterior) | 122,3 ± 16,1 | 292,4 ± 20,2 |
+| C_act — Webster 129 s + actuado | 41,2 ± 1,7 | 270,4 ± 18,3 |
+
+\* diferencia significativa al 95 % (t pareada contra su base).
+
+Lectura:
+- Mamdani v2 mejora a su base **con y sin incidente**, en las dos bases. Sobre Webster fijo la
+  mejora con incidente es grande (−55 s/veh); sobre el Plan 5 actuado es menor, porque el actuado
+  ya devuelve a la Ruta el verde que no usan las calles laterales.
+- Con incidente, `A + Mamdani` es el mejor escenario de los probados (`C_act`, el mejor sin
+  incidente, queda 21,5 s/veh peor).
+- El costo: sobre Webster, Mamdani recorta S4 (Horneros sur, ~85 veh/h) a su mínimo; la demora de
+  ese acceso sube de 90 a 118 s (sin incidente) y a 141 s (con incidente). Sobre el actuado no pasa.
+- Aun con Mamdani, el incidente lleva la demora de ~43 s a ~250 s: con 1.450 veh/h en un solo
+  carril libre el acceso Este queda sobresaturado y la cola llega al final de la red. El semáforo
+  mitiga, pero no puede devolver la capacidad perdida.

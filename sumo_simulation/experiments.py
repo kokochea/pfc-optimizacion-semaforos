@@ -24,7 +24,8 @@ import config  # noqa: E402
 from core_logic.demand import load_count  # noqa: E402
 from core_logic.intersection import APPROACHES, MANEUVERS, STAGES  # noqa: E402
 from run import los, run  # noqa: E402
-from scenarios import MAIN, SCENARIOS, SENSITIVITY  # noqa: E402
+from incidents import INCIDENTS  # noqa: E402
+from scenarios import MAIN, MAMDANI, SCENARIOS, SENSITIVITY  # noqa: E402
 
 # Valores criticos t de Student (dos colas, alpha=0.05) para gl = 1..30
 T_CRIT_95 = {
@@ -68,7 +69,7 @@ def paired_t(xs, ys):
     m = statistics.mean(diffs)
     sd = statistics.stdev(diffs)
     se = sd / math.sqrt(n) if sd > 0 else 0.0
-    t_val = abs(m / se) if se > 0 else float("inf")
+    t_val = abs(m / se) if se > 0 else (0.0 if m == 0 else float("inf"))
     tc = t_crit(n - 1)
     return {
         "diff": round(m, 2),
@@ -86,19 +87,36 @@ def geh(m, c):
 
 
 def _worker(args):
-    sc, seed = args
-    return run(sc, seed=seed, gui=False)
+    sc, seed, incident = args
+    return run(sc, seed=seed, gui=False, incident=incident)
+
+
+def observed_hourly():
+    """Aforo horario por maniobra: del Excel de CIEMSA si esta, si no del resumen de Webster."""
+    try:
+        return load_count(13).hourly_all()
+    except SystemExit:
+        with open(os.path.join(config.PLANS_DIR, "webster.json")) as f:
+            return {int(k): v for k, v in json.load(f)["volumen_horario"].items()}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seeds", type=int, default=10, help="cantidad de replicas (semillas 1..N)")
     ap.add_argument("--workers", type=int, default=8, help="procesos en paralelo")
+    ap.add_argument("--escenarios", default="todos",
+                    help="'todos' (principales + sensibilidad), 'mamdani', o lista separada por comas")
+    ap.add_argument("--incidente", default=None, choices=list(INCIDENTS))
     args = ap.parse_args()
 
-    scenarios = MAIN + SENSITIVITY
+    if args.escenarios == "todos":
+        scenarios = MAIN + SENSITIVITY
+    elif args.escenarios == "mamdani":
+        scenarios = MAMDANI
+    else:
+        scenarios = args.escenarios.split(",")
     seeds = list(range(1, args.seeds + 1))
-    jobs = [(sc, s) for sc in scenarios for s in seeds]
+    jobs = [(sc, s, args.incidente) for sc in scenarios for s in seeds]
 
     print(f"Corriendo {len(jobs)} simulaciones ({len(scenarios)} escenarios x {len(seeds)} semillas)...")
     by_sc = {sc: [] for sc in scenarios}
@@ -108,8 +126,7 @@ def main():
     for sc in scenarios:
         by_sc[sc].sort(key=lambda r: r["semilla"])
 
-    count = load_count(13)
-    obs = count.hourly_all()
+    obs = observed_hourly()
 
     summary = {}
     for sc in scenarios:
@@ -138,6 +155,8 @@ def main():
             "flujo_hora": mean_ci([r["flujo_hora"] for r in runs]),
             "demora_media_s": d_stats,
             "los": los(d_stats["mean"]),
+            **({"demora_media_incidente_s": mean_ci([r["demora_media_incidente_s"] for r in runs])}
+               if args.incidente else {}),
             "tiempo_viaje_s": mean_ci([r["tiempo_viaje_s"] for r in runs]),
             "espera_media_s": mean_ci([r["espera_media_s"] for r in runs]),
             "detenciones_media": mean_ci([r["detenciones_media"] for r in runs]),
@@ -181,13 +200,24 @@ def main():
         ("B", "C", "Webster 150 s fijo vs Webster 129 s fijo"),
         ("C", "C_act", "Webster 129 s fijo vs Webster 129 s + actuado"),
         ("C", "C_horario", "Webster con V/PHF (129 s) vs Webster con volumen horario (122 s)"),
+        ("A", "A_traci", "Control: Plan 5 actuado vs el mismo ejecutado por el controlador de Mamdani sin adaptar"),
+        ("B", "B_traci", "Control: Webster 150 s en .add.xml vs el mismo plan ejecutado por TraCI"),
+        ("B", "B_mamdani", "Webster 150 s fijo vs Webster 150 s + Mamdani"),
+        ("B", "B_mamdani_v0", "Webster 150 s fijo vs Mamdani version 1"),
+        ("B_mamdani_v0", "B_mamdani", "Mamdani version 1 vs Mamdani mejorado"),
+        ("A", "A_mamdani", "Plan 5 coordinado-actuado vs Plan 5 actuado + Mamdani"),
+        ("C_act", "A_mamdani", "Webster 129 s + actuado vs Plan 5 actuado + Mamdani"),
     ]
     comparisons = []
     for base, alt, desc in pairs:
         if base in by_sc and alt in by_sc:
             xb = [r["demora_media_s"] for r in by_sc[base]]
             xa = [r["demora_media_s"] for r in by_sc[alt]]
-            comparisons.append({"base": base, "alternativa": alt, "descripcion": desc, **paired_t(xb, xa)})
+            comp = {"base": base, "alternativa": alt, "descripcion": desc, **paired_t(xb, xa)}
+            if args.incidente:
+                comp["durante_incidente"] = paired_t([r["demora_media_incidente_s"] for r in by_sc[base]],
+                                                     [r["demora_media_incidente_s"] for r in by_sc[alt]])
+            comparisons.append(comp)
 
     out_data = {
         "parametros": {
@@ -195,17 +225,20 @@ def main():
             "semillas": seeds,
             "calentamiento_s": config.WARMUP,
             "ventana_medicion_s": config.MEASURE,
+            "incidente": INCIDENTS[args.incidente] | {"id": args.incidente} if args.incidente else None,
         },
         "escenarios": summary,
         "comparaciones_pareadas_demora": comparisons,
         "corridas": by_sc,
     }
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
-    json_path = os.path.join(config.OUTPUT_DIR, "experimentos.json")
+    suffix = ("" if args.escenarios == "todos" else f"_{args.escenarios.replace(',', '-')}") + \
+        (f"_inc_{args.incidente}" if args.incidente else "")
+    json_path = os.path.join(config.OUTPUT_DIR, f"experimentos{suffix}.json")
     with open(json_path, "w") as f:
         json.dump(out_data, f, indent=2, ensure_ascii=False)
 
-    csv_path = os.path.join(config.OUTPUT_DIR, "resumen_escenarios.csv")
+    csv_path = os.path.join(config.OUTPUT_DIR, f"resumen_escenarios{suffix}.csv")
     with open(csv_path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow([
@@ -235,6 +268,15 @@ def main():
         d_str = f"{s['demora_media_s']['mean']:>6.1f} ± {s['demora_media_s']['ci95']:<4.1f} s"
         q_str = f"{s['cola_max_m']['mean']:>5.0f} m"
         print(f"{sc:<10} {s['ciclo_medio_s']['mean']:>5.0f}s {v_str:<22} {d_str:<18} {s['los']:<4} {q_str:<9} {s['co2_kg']['mean']:>7.1f} {s['validacion_geh']['geh_max']:>7.2f}")
+    print("\nComparaciones pareadas (demora media, alternativa - base):")
+    for c in comparisons:
+        extra = ""
+        if "durante_incidente" in c:
+            di = c["durante_incidente"]
+            extra = f" | durante incidente {di['diff']:+.1f} s ({di['pct']:+.1f} %){' *' if di['significativo_95'] else ''}"
+        print(f"  {c['base']:>12} -> {c['alternativa']:<13} {c['diff']:+6.1f} s ({c['pct']:+5.1f} %)"
+              f"{' *' if c['significativo_95'] else '  '}{extra}")
+    print("  (* = diferencia significativa al 95 %, t pareada)")
     print(f"\nGuardado en:\n  {os.path.relpath(json_path)}\n  {os.path.relpath(csv_path)}")
 
 
