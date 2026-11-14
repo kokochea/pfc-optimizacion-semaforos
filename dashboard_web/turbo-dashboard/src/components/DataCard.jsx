@@ -8,8 +8,8 @@ export default function DataCard({ table, result, day }) {
   if (!result) return null;
 
   const done = result.status === "done";
-  const rows = done ? result.rows.filter((row) => dayOf(row) === day) : [];
-
+  const rows = done ? result.rows : [];
+  
   return (
     <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
       <div className={`h-1.5 ${table.bar}`} />

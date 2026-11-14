@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router";
-import { setAuthToken } from "./api/client";
 import LoginPage from "./pages/LoginPage";
 import TrafficPage from "./pages/TrafficPage";
 
@@ -13,10 +12,9 @@ export default function App() {
   const [session, setSession] = useState(null);
   const navigate = useNavigate();
 
-  function handleLogin(data) {
-    setAuthToken(data.token);
-    setSession(data);
-    navigate("/traffic", { replace: true }); // this is the move to the other page
+  function handleLogin(userData) {
+    setSession(userData); // <-- Update the session state here!
+    navigate("/traffic", { replace: true });
   }
 
   return (
@@ -34,3 +32,4 @@ export default function App() {
     </Routes>
   );
 }
+

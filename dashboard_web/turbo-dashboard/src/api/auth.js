@@ -1,4 +1,4 @@
-import { post } from "./client";
+import { post } from "./requests";
 import { BACKEND_URL } from "../config";
 
 const LOGIN_ENDPOINT = `${BACKEND_URL}/users/login`;
@@ -10,7 +10,7 @@ export async function login({ email, password }) {
 
     const response = await post(LOGIN_ENDPOINT, { email, password });
     if (response && response.token) {
-      localStorage.setItem("authToken", response.token);
+      sessionStorage.setItem("authToken", response.token);
     }
     return response;
 
