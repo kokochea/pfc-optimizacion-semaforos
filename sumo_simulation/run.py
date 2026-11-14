@@ -27,10 +27,14 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _p in ("/usr/lib/python3/dist-packages", "/usr/share/sumo/tools"):
+    if os.path.isdir(_p) and _p not in sys.path:
+        sys.path.append(_p)
 import config  # noqa: E402
 from core_logic.intersection import APPROACHES, MANEUVERS, STAGES, TL_ID  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
 from tools.build_plan import link_groups, signal_state  # noqa: E402
+from block_stats import BlockStats, block_of  # noqa: E402
 
 FUEL_DENSITY_G_PER_L = 800.0      # supuesto: mezcla nafta (745) / gasoil (835)
 LOS_LIMITS = [(10, "A"), (20, "B"), (35, "C"), (55, "D"), (80, "E")]   # HCM, cruces semaforizados
@@ -65,7 +69,12 @@ def sumo_cmd(scenario, seed, gui, delay_ms, tripinfo, end):
     return cmd
 
 
-def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None):
+def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
+        stats=None, day=None, hour=13):
+    """stats: dict {(day, bloque): BlockStats} donde se acumulan las metricas por bloque de 8 h.
+    Si se pasa, hay que pasar tambien day (str 'YYYY-MM-DD') y hour (hora del dia que se simula)."""
+    if stats is not None and day is None:
+        raise ValueError("si se pasa stats, hay que pasar tambien day")
     if gui:
         import traci as tc
     else:
@@ -133,14 +142,20 @@ def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None)
         except Exception:
             pass
 
-    res = summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m, greens, cycle_starts, t)
+    stat = None
+    if stats is not None:
+        key = (day, block_of(hour))
+        stat = stats.setdefault(key, BlockStats(day, block_of(hour)))
+    res = summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
+                    greens, cycle_starts, t, stat)
     res["teleports"] = teleports
     if not keep_tripinfo and os.path.exists(tripinfo):
         os.remove(tripinfo)
     return res
 
 
-def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m, greens, cycle_starts, t_end):
+def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m, greens, cycle_starts, t_end,
+              stat=None):
     ms, me = config.MEASURE_START, config.MEASURE_END
     in_window = {v for v, t in loaded_at.items() if ms <= t < me}
     trips = {}
@@ -211,6 +226,18 @@ def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
         }
     res["cola_max_veh"] = max(v["cola_max_veh"] for v in res["por_acceso"].values())
     res["cola_max_m"] = max(v["cola_max_m"] for v in res["por_acceso"].values())
+
+    if stat is not None:               # acumular esta hora simulada en su bloque de 8 h
+        stat.hours += 1
+        stat.vehicles += res["flujo_hora"]
+        stat.served += finished
+        stat.wait_sum += sum(waits)
+        stat.delay_sum += sum(delays)
+        stat.cycle_sum += sum(cycles)
+        stat.cycle_n += len(cycles)
+        for sid, lst in greens.items():
+            stat.green_sum[sid] += sum(lst)
+            stat.green_n[sid] += len(lst)
     return res
 
 
@@ -245,4 +272,3 @@ if __name__ == "__main__":
     print(json.dumps(r, indent=2, ensure_ascii=False) if a.json else "")
     if not a.json:
         print_result(r)
-

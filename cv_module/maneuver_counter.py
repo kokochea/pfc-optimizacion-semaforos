@@ -151,11 +151,11 @@ class ManeuverCounter:
     def __init__(self, cfg, video_path, base_dir=BASE_DIR, collect_only=False):
         self.cfg = cfg
         self.collect_only = collect_only      # offline: solo seguir y guardar fragmentos, sin contar
-        self.video_path = os.path.expanduser(video_path)
         self.base_dir = base_dir
+        self.video_path = self._resolve_video(video_path)
         self.cap = cv2.VideoCapture(self.video_path)
         if not self.cap.isOpened():
-            raise FileNotFoundError(f"No se pudo abrir el video: {self.video_path}")
+            raise FileNotFoundError(f"El archivo existe pero OpenCV no pudo abrir el video: {self.video_path}")
         self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 30.0
         self.width = int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         self.height = int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -164,6 +164,42 @@ class ManeuverCounter:
         self.overlays = {"zones": True, "paths": True, "trails": True, "ids": True, "boxes": True, "roi": True}
         self.reset(0.0)
 
+    def _resolve_video(self, video_path):
+        p = os.path.expanduser(video_path or "57.mp4")
+        if os.path.isfile(p):
+            return os.path.abspath(p)
+        name = os.path.basename(p) or "57.mp4"
+        home = os.path.expanduser("~")
+        candidates = [
+            os.path.join(self.base_dir, name),
+            os.path.join(os.path.dirname(self.base_dir), name),
+            os.path.join(home, "Desktop", "UM", "Tesis", name),
+            os.path.join(home, "Documents", "UM", "Tesis", name),
+            os.path.join(home, "Desktop", name),
+            os.path.join(home, "Downloads", name),
+            os.path.join(home, "Documents", name),
+            os.path.join(home, "Videos", name),
+        ]
+        for c in candidates:
+            if os.path.isfile(c):
+                print(f"[cv_module] Video encontrado en: {c}")
+                return c
+        # Busqueda rapida en subcarpetas de Desktop, Documents y Downloads (hasta nivel 3)
+        for root_dir in (os.path.join(home, "Desktop"), os.path.join(home, "Documents"), os.path.join(home, "Downloads"), os.path.join(home, "Videos")):
+            if not os.path.isdir(root_dir):
+                continue
+            for r, dirs, files in os.walk(root_dir):
+                if name in files:
+                    found = os.path.join(r, name)
+                    print(f"[cv_module] Video encontrado en: {found}")
+                    return found
+                if r[len(root_dir):].count(os.sep) >= 3:
+                    dirs[:] = []
+        raise FileNotFoundError(
+            f"No se encontro el archivo de video '{video_path}'. "
+            f"Pasale la ruta real con: --video /ruta/al/{name}"
+        )
+
     def par(self, section, key):
         return self.cfg.get(section, {}).get(key, DEFAULTS[section][key])
 
@@ -171,7 +207,10 @@ class ManeuverCounter:
     def reset(self, t0=0.0):
         from ultralytics import YOLO  # import tardio: arranca mas rapido la interfaz
 
-        self.model = YOLO(self.cfg.get("model", "yolov8n.pt"))  # modelo nuevo = tracker limpio
+        mpath = self.cfg.get("model", "yolov8n.pt")
+        if not os.path.isabs(mpath) and os.path.isfile(os.path.join(self.base_dir, mpath)):
+            mpath = os.path.join(self.base_dir, mpath)
+        self.model = YOLO(mpath)  # modelo nuevo = tracker limpio
         self.boxmot = self._make_boxmot()
         self.stride = int(self.cfg.get("stride", 2))
         self.frame_idx = int(t0 * self.fps)

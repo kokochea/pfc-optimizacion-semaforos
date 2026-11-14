@@ -40,8 +40,8 @@ export default function LoginPage({ onLogin }) {
         <div className="mb-6 flex items-center gap-4 text-white">
           <TrafficSignal lit={signalColor} />
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Intersection traffic</h1>
-            <p className="text-zinc-300">Sign in to see the traffic data.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Monitor de transito</h1>
+            <p className="text-zinc-300"></p>
           </div>
         </div>
 

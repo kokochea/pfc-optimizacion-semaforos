@@ -1,3 +1,5 @@
+export const BACKEND_URL = import.meta.env.VITE_TURBO_BACKEND;
+
 // Shared settings for the traffic tables.
 
 // The field that holds each row's date and time. The first 10 characters
