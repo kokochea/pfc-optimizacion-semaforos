@@ -30,10 +30,13 @@ pfc-optimizacion-semaforos/
 │   └── webster.py            # Algoritmo de Webster (ciclo óptimo, repartos con verdes mínimos, grados de saturación)
 ├── sumo_simulation/          # Simulación microscópica SUMO y evaluación estadística
 │   ├── config.py             # Rutas y ventanas de tiempo (calentamiento 900 s + medición 3600 s)
-│   ├── scenarios.py          # Escenarios de comparación (A_fijo, A_pasivo, A, B, C, C_act, sensibilidad)
+│   ├── scenarios.py          # Escenarios de comparación (A_fijo, A_pasivo, A, B, C, C_act, sensibilidad, Mamdani)
 │   ├── run.py                # Ejecución de un escenario con o sin GUI
 │   ├── experiments.py        # Banco de 10 semillas en paralelo, IC 95 %, pruebas t pareadas y GEH
-│   ├── controllers/          # Controladores en lazo cerrado vía TraCI/libsumo (coordinado-actuado)
+│   ├── incidents.py          # Incidente reproducible (auto detenido en un carril) para --incidente
+│   ├── run_day.py            # Simula varias horas del día y envía bloques de 8 h a la API (block_stats.py)
+│   ├── run_mamdani.py        # Mamdani versión 1 (referencia, escenario B_mamdani_v0)
+│   ├── controllers/          # Controladores en lazo cerrado vía TraCI/libsumo (coordinado-actuado y Mamdani)
 │   ├── tools/                # Generadores de demanda, planes, medición de saturación y Webster
 │   ├── network/              # Red vial (osm.net.xml) y mapa satelital (decal/)
 │   ├── demand/               # Archivos de rutas (.rou.xml)
@@ -47,7 +50,8 @@ pfc-optimizacion-semaforos/
 ├── docs/                     # Documentación técnica viva
 │   ├── SUPUESTOS_Y_DECISIONES.md
 │   ├── PREGUNTAS_CIEMSA.md
-│   └── DISENO_MAMDANI.md
+│   ├── DISENO_MAMDANI.md
+│   └── SIMULACION_MAMDANI.md
 ├── dashboard_web/            # Frontend web (React + Vite) en desarrollo
 ├── data/ciemsa/              # Planilla original de conteo manual (excluida de git por confidencialidad)
 └── archive/                  # Versiones previas archivadas
@@ -70,10 +74,15 @@ python3 sumo_simulation/run.py --escenario B --gui --delay 50
 
 # Correr las 80 simulaciones (8 escenarios × 10 semillas) en ~18 segundos
 python3 sumo_simulation/experiments.py --seeds 10
+
+# Mamdani con el incidente (auto detenido en la Ruta desde el este)
+python3 sumo_simulation/run.py --escenario B_mamdani --incidente carril_E --gui --delay 50
+python3 sumo_simulation/experiments.py --seeds 10 --escenarios mamdani --incidente carril_E
 ```
 
 ### 3. Documentación clave
 - **[docs/SUPUESTOS_Y_DECISIONES.md](docs/SUPUESTOS_Y_DECISIONES.md):** Detalle de todos los supuestos adoptados, medición de saturación, análisis costo-beneficio de PHF y métricas.
 - **[docs/PREGUNTAS_CIEMSA.md](docs/PREGUNTAS_CIEMSA.md):** Cuestionario técnico priorizado para el sponsor.
 - **[docs/DISENO_MAMDANI.md](docs/DISENO_MAMDANI.md):** Arquitectura del controlador difuso ciclo a ciclo ante incidentes.
+- **[docs/SIMULACION_MAMDANI.md](docs/SIMULACION_MAMDANI.md):** Implementación de Mamdani, incidente reproducible y resultados con 10 semillas.
 - **[cv_module/README.md](cv_module/README.md) y [cv_module/LECCIONES_APRENDIDAS.md](cv_module/LECCIONES_APRENDIDAS.md):** Documentación del módulo de visión computacional.

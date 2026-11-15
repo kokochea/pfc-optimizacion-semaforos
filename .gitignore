@@ -27,3 +27,6 @@ sumo_simulation/output/*
 # Respaldo de la red previa a netedit (está en el historial, commit 5f87586)
 archive/sumo_simulation/osm.net.antes-de-netedit.xml
 .venv/
+
+# Salida de compilacion de Maven (backend)
+database/demo/target/
