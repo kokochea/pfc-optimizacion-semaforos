@@ -39,6 +39,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter{
         }
         final String authHeader = request.getHeader("Authorization");
         
+        if (SecurityContextHolder.getContext().getAuthentication() != null){
+            filterChain.doFilter(request, response);
+            return;
+        }
+        
         if (authHeader == null || !authHeader.startsWith("Bearer ")){
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid or missing Authorization header");
             SecurityContextHolder.clearContext();

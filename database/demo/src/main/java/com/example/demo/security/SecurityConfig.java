@@ -1,5 +1,6 @@
 package com.example.demo.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -15,9 +16,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     
     private final JwtAuthenticationFilter jwtAuthFilter;
+    private final ApiKeyAuthFilter apiKeyFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilt){
+    public SecurityConfig(JwtAuthenticationFilter jwtFilt, @Value("${app.service-api-key}") String serviceApiKey){
         this.jwtAuthFilter = jwtFilt;
+        this.apiKeyFilter = new ApiKeyAuthFilter(serviceApiKey);
     }
 
     @Bean
@@ -34,6 +37,7 @@ public class SecurityConfig {
                 )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+            .addFilterBefore(apiKeyFilter, JwtAuthenticationFilter.class)
             ;
 
         return http.build();
