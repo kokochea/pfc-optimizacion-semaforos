@@ -35,6 +35,7 @@ from core_logic.intersection import APPROACHES, MANEUVERS, STAGES, TL_ID  # noqa
 from scenarios import SCENARIOS  # noqa: E402
 from tools.build_plan import link_groups, signal_state  # noqa: E402
 from block_stats import BlockStats, block_of  # noqa: E402
+from incidents import INCIDENTS, StoppedVehicle  # noqa: E402
 
 FUEL_DENSITY_G_PER_L = 800.0      # supuesto: mezcla nafta (745) / gasoil (835)
 LOS_LIMITS = [(10, "A"), (20, "B"), (35, "C"), (55, "D"), (80, "E")]   # HCM, cruces semaforizados
@@ -70,7 +71,7 @@ def sumo_cmd(scenario, seed, gui, delay_ms, tripinfo, end):
 
 
 def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
-        stats=None, day=None, hour=13):
+        stats=None, day=None, hour=13, incident=None):
     """stats: dict {(day, bloque): BlockStats} donde se acumulan las metricas por bloque de 8 h.
     Si se pasa, hay que pasar tambien day (str 'YYYY-MM-DD') y hour (hora del dia que se simula)."""
     if stats is not None and day is None:
@@ -80,7 +81,9 @@ def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
     else:
         import libsumo as tc          # mismo API que traci, en proceso: ~10x mas rapido
     os.makedirs(os.path.join(config.OUTPUT_DIR, "runs"), exist_ok=True)
-    tripinfo = os.path.join(config.OUTPUT_DIR, "runs", f"{scenario}_s{seed}_tripinfo.xml")
+    tag = f"_{incident}" if incident else ""
+    tripinfo = os.path.join(config.OUTPUT_DIR, "runs", f"{scenario}{tag}_s{seed}_tripinfo.xml")
+    inc = StoppedVehicle(incident) if incident else None
     end = end or config.MAX_END
     tc.start(sumo_cmd(scenario, seed, gui, delay_ms, tripinfo, end))
 
@@ -109,6 +112,8 @@ def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
             for v in tc.simulation.getLoadedIDList():
                 loaded_at[v] = t
             departed.update(tc.simulation.getDepartedIDList())
+            if inc:
+                inc.step(tc, t)
             if controller:
                 controller.step(t)
 
@@ -146,18 +151,26 @@ def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
     if stats is not None:
         key = (day, block_of(hour))
         stat = stats.setdefault(key, BlockStats(day, block_of(hour)))
+    window = (INCIDENTS[incident]["start"], INCIDENTS[incident]["end"]) if incident else None
     res = summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
-                    greens, cycle_starts, t, stat)
+                    greens, cycle_starts, t, stat, window)
     res["teleports"] = teleports
+    if inc:
+        res["incidente"] = inc.report()
+    if controller is not None and hasattr(controller, "report"):
+        res["controlador"] = controller.report()
     if not keep_tripinfo and os.path.exists(tripinfo):
         os.remove(tripinfo)
     return res
 
 
 def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m, greens, cycle_starts, t_end,
-              stat=None):
+              stat=None, window=None):
+    """window = (t0, t1): ademas de la hora, demora de los vehiculos que llegaron en [t0, t1)."""
     ms, me = config.MEASURE_START, config.MEASURE_END
-    in_window = {v for v, t in loaded_at.items() if ms <= t < me}
+    # solo vehiculos de la demanda (excluye p. ej. el vehiculo del incidente)
+    in_window = {v for v, t in loaded_at.items() if ms <= t < me and maneuver_of(v)}
+    delays_win = []
     trips = {}
     if os.path.exists(tripinfo):
         for ti in ET.parse(tripinfo).getroot().iter("tripinfo"):
@@ -179,6 +192,8 @@ def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
         finished += 1
         d = float(ti.get("timeLoss")) + float(ti.get("departDelay"))
         delays.append(d)
+        if window and window[0] <= loaded_at[vid] < window[1]:
+            delays_win.append(d)
         travel.append(float(ti.get("duration")) + float(ti.get("departDelay")))
         stops.append(int(ti.get("waitingCount")))
         waits.append(float(ti.get("waitingTime")))
@@ -224,6 +239,8 @@ def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
             "cola_max_veh": max(queue_veh[a]) if queue_veh[a] else 0,
             "cola_max_m": round(max(queue_m[a]), 1) if queue_m[a] else 0.0,
         }
+    if window:
+        res["demora_media_incidente_s"] = round(mean(delays_win), 2)
     res["cola_max_veh"] = max(v["cola_max_veh"] for v in res["por_acceso"].values())
     res["cola_max_m"] = max(v["cola_max_m"] for v in res["por_acceso"].values())
 
@@ -249,6 +266,9 @@ def print_result(r):
     print(f"Demora media: {r['demora_media_s']} s/veh (LOS {r['los']}) | viaje: {r['tiempo_viaje_s']} s | "
           f"detenciones: {r['detenciones_media']} | CO2: {r['co2_kg']} kg | combustible: {r['combustible_l']} L")
     print(f"Ciclo medio: {r['ciclo_medio_s']} s | verdes medios: {r['verde_medio_s']}")
+    if "demora_media_incidente_s" in r:
+        print(f"Demora media de los que llegaron durante el incidente: {r['demora_media_incidente_s']} s/veh "
+              f"({r['incidente']})")
     for a, d in r["por_acceso"].items():
         print(f"  {APPROACHES[a]['label']:<32} demora {d['demora_media_s']:>6} s (LOS {d['los']}) "
               f"cola media {d['cola_media_veh']:>5} veh, max {d['cola_max_veh']} veh / {d['cola_max_m']} m")
@@ -263,12 +283,13 @@ if __name__ == "__main__":
     ap.add_argument("--hasta", type=int, default=None, help="cortar la simulacion en este segundo")
     ap.add_argument("--json", action="store_true", help="imprimir el resultado como JSON")
     ap.add_argument("--lista", action="store_true", help="listar escenarios")
+    ap.add_argument("--incidente", default=None, choices=list(INCIDENTS), help="agregar un incidente")
     a = ap.parse_args()
     if a.lista:
         for k, v in SCENARIOS.items():
             print(f"{k:<10} {v['label']}: {v['desc']}")
         sys.exit()
-    r = run(a.escenario, a.seed, a.gui, a.delay, end=a.hasta)
+    r = run(a.escenario, a.seed, a.gui, a.delay, end=a.hasta, incident=a.incidente)
     print(json.dumps(r, indent=2, ensure_ascii=False) if a.json else "")
     if not a.json:
         print_result(r)
