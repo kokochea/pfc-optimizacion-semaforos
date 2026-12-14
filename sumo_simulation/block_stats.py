@@ -1,9 +1,14 @@
 """
-Acumulador de metricas por (dia, bloque de 8 h) y envio por HTTP a la API.
+Acumulador de metricas por (dia, hora) y envio por HTTP a la API.
 
-Bloques: 0 = 00-08, 1 = 08-16, 2 = 16-24.
+Cada hora simulada es una fila; el receptor decide como agruparlas.
 Se guardan sumas corridas (no listas), asi la memoria es constante y los promedios
 se calculan recien en row().
+
+Configuracion por variables de entorno:
+    TRAFFIC_API_URL  destino del POST (por defecto http://localhost:8081/save)
+    SERVICE_API_KEY  si esta definida, se manda en el header X-API-Key
+    DEBUG_PRINT      "1"/"true": imprime las filas y NO envia nada
 """
 import json
 import os
@@ -11,25 +16,19 @@ import time
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-API_URL = "http://localhost:8081/mamon" # TODO: Placeholder url para deshardcodiar
-
-# True  -> send_rows() imprime las filas en consola y NO hace ningun request (para depurar)
-# False -> send_rows() las envia por HTTP a API_URL
-DEBUG_PRINT = True
+API_URL = os.environ.get("TRAFFIC_API_URL", "http://localhost:8081/save")
+API_KEY = os.environ.get("SERVICE_API_KEY")
+API_KEY_HEADER = "X-API-Key"
+DEBUG_PRINT = os.environ.get("DEBUG_PRINT", "").lower() in ("1", "true", "yes")
 
 STAGE_IDS = ("S1", "S2", "S3", "S4")
 
 
-def block_of(hour):
-    """Hora del dia (0-23) -> bloque 0, 1 o 2."""
-    return int(hour) // 8
-
-
 @dataclass
-class BlockStats:
+class HourStats:
     day: str
-    block: int
-    hours: int = 0            # horas simuladas acumuladas en este bloque
+    hour: int
+    hours: int = 0            # simulaciones acumuladas en esta (dia, hora); >1 si se promedian semillas
     vehicles: int = 0         # vehiculos que cruzaron (flujo_hora de run.py)
     served: int = 0           # vehiculos con espera/demora medida (atendidos)
     wait_sum: float = 0.0     # waitingTime sumado
@@ -43,7 +42,7 @@ class BlockStats:
         avg = lambda s, n: round(s / n, 2) if n else None
         return {
             "day": self.day,
-            "block": self.block,
+            "hour": self.hour,
             "vehicles_per_hour": round(self.vehicles / self.hours, 1) if self.hours else None,
             "avg_cycle_s": avg(self.cycle_sum, self.cycle_n),
             **{f"green_{s.lower()}_s": avg(self.green_sum[s], self.green_n[s]) for s in STAGE_IDS},
@@ -53,8 +52,8 @@ class BlockStats:
 
 
 def send_rows(rows, url=API_URL, retries=3, timeout=10):
-    """POST una lista de dicts como JSON (sin autenticacion). Devuelve True si salio bien.
-    Si DEBUG_PRINT es True, imprime las filas y no envia nada."""
+    """POST una lista de dicts como JSON (un unico request). Devuelve True si salio bien.
+    Si DEBUG_PRINT esta activo, imprime las filas y no envia nada."""
     if not rows:
         return True
 
@@ -65,13 +64,17 @@ def send_rows(rows, url=API_URL, retries=3, timeout=10):
 
     import requests   # import perezoso: run.py / experiments.py no lo necesitan para correr
 
+    headers = {API_KEY_HEADER: API_KEY} if API_KEY else {}
     for attempt in range(1, retries + 1):
         try:
-            resp = requests.post(url, json=rows, timeout=timeout)   # json= pone Content-Type
+            resp = requests.post(url, json=rows, headers=headers, timeout=timeout)
             resp.raise_for_status()                                 # lanza error en 4xx/5xx
             return True
         except requests.RequestException as err:
             print(f"[send_rows] intento {attempt}/{retries} fallo: {err}")
+            status = getattr(getattr(err, "response", None), "status_code", None)
+            if status is not None and 400 <= status < 500:
+                break                    # error del cliente (400/401/403...): reintentar no sirve
             if attempt < retries:
                 time.sleep(2 ** attempt)     # 2 s, despues 4 s
     return False

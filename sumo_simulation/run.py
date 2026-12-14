@@ -34,7 +34,7 @@ import config  # noqa: E402
 from core_logic.intersection import APPROACHES, MANEUVERS, STAGES, TL_ID  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
 from tools.build_plan import link_groups, signal_state  # noqa: E402
-from block_stats import BlockStats, block_of  # noqa: E402
+from block_stats import HourStats  # noqa: E402
 from incidents import INCIDENTS, StoppedVehicle  # noqa: E402
 
 FUEL_DENSITY_G_PER_L = 800.0      # supuesto: mezcla nafta (745) / gasoil (835)
@@ -72,7 +72,7 @@ def sumo_cmd(scenario, seed, gui, delay_ms, tripinfo, end):
 
 def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
         stats=None, day=None, hour=13, incident=None):
-    """stats: dict {(day, bloque): BlockStats} donde se acumulan las metricas por bloque de 8 h.
+    """stats: dict {(day, hora): HourStats} donde se acumulan las metricas por hora simulada.
     Si se pasa, hay que pasar tambien day (str 'YYYY-MM-DD') y hour (hora del dia que se simula)."""
     if stats is not None and day is None:
         raise ValueError("si se pasa stats, hay que pasar tambien day")
@@ -149,8 +149,7 @@ def run(scenario, seed=1, gui=False, delay_ms=50, keep_tripinfo=False, end=None,
 
     stat = None
     if stats is not None:
-        key = (day, block_of(hour))
-        stat = stats.setdefault(key, BlockStats(day, block_of(hour)))
+        stat = stats.setdefault((day, hour), HourStats(day, hour))
     window = (INCIDENTS[incident]["start"], INCIDENTS[incident]["end"]) if incident else None
     res = summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
                     greens, cycle_starts, t, stat, window)
@@ -244,7 +243,7 @@ def summarize(scenario, seed, tripinfo, loaded_at, departed, queue_veh, queue_m,
     res["cola_max_veh"] = max(v["cola_max_veh"] for v in res["por_acceso"].values())
     res["cola_max_m"] = max(v["cola_max_m"] for v in res["por_acceso"].values())
 
-    if stat is not None:               # acumular esta hora simulada en su bloque de 8 h
+    if stat is not None:               # acumular esta hora simulada en su fila (dia, hora)
         stat.hours += 1
         stat.vehicles += res["flujo_hora"]
         stat.served += finished
