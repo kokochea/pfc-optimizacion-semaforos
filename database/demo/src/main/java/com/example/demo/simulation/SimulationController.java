@@ -2,7 +2,10 @@ package com.example.demo.simulation;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -15,35 +18,59 @@ import com.example.demo.DTO.SimulateRequest;
 @RestController
 public class SimulationController {
 
-    // TODO: ver de deshardcodear esto
-    private static final Set<String> ALLOWED_SCENARIOS = Set.of("A", "B", "C");
+    private static final String SCRIPT = "run_day.py";
 
     @Value("${simulation.dir}")
     private String simulationDir;
 
+    // Se puede sobreescribir en application.properties: simulation.scenarios=A,B,C
+    @Value("${simulation.scenarios:A,B,C}")
+    private Set<String> allowedScenarios;
+
     @Value("${service-api-key}")
     private String serviceApiKey;
+
+    @Value("${traffic.api.url:http://localhost:8081/save}")
+    private String trafficApiUrl;
 
     @PostMapping("/simulate")
     public ResponseEntity<Void> run(@RequestBody SimulateRequest req) throws IOException {
 
         if (req.getScenario() == null
                 || req.getDay() == null
-                || !ALLOWED_SCENARIOS.contains(req.getScenario())) {
+                || !allowedScenarios.contains(req.getScenario())
+                || !validHours(req.getHours())) {
             return ResponseEntity.badRequest().build();
         }
 
-        ProcessBuilder pb = new ProcessBuilder(
-                "python3", "prueba.py",
+        List<String> cmd = new ArrayList<>(List.of(
+                "python3", SCRIPT,
                 "--escenario", req.getScenario(),
-                "--day", req.getDay().toString());
+                "--day", req.getDay().toString()));
 
-        pb.directory(new File(simulationDir)); // TODO: Ver de meterlo en el .env o asegurase de que funciona el relative path que use. esta en .properties
+        if (req.getHours() != null && !req.getHours().isEmpty()) {
+            cmd.add("--hours");
+            cmd.add(req.getHours().stream().map(String::valueOf).collect(Collectors.joining(",")));
+        }
+        if (req.getSeed() != null) {
+            cmd.add("--seed");
+            cmd.add(req.getSeed().toString());
+        }
+
+        File dir = new File(simulationDir).getCanonicalFile();
+
+        ProcessBuilder pb = new ProcessBuilder(cmd);
+        pb.directory(dir);
         pb.redirectErrorStream(true);
-        pb.redirectOutput(ProcessBuilder.Redirect.DISCARD); 
+        pb.redirectOutput(ProcessBuilder.Redirect.appendTo(new File(dir, "run_day.log")));
         pb.environment().put("SERVICE_API_KEY", serviceApiKey);
+        pb.environment().put("TRAFFIC_API_URL", trafficApiUrl);
         pb.start();
 
         return ResponseEntity.accepted().build();
+    }
+
+    private static boolean validHours(List<Integer> hours) {
+        return hours == null || hours.stream().allMatch(h -> h != null && h >= 0 && h <= 23);
     }
 }
