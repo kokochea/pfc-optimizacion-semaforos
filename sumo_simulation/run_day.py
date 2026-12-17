@@ -3,8 +3,9 @@ Simula las horas con aforo de CIEMSA (8, 13, 17 y 22), una simulacion por hora,
 y envia una fila por hora a la API en un unico POST.
 
 Uso (desde la raiz del repo, igual que run.py):
-    python3 sumo_simulation/run_day.py --escenario C --day 2026-11-03
-    python3 sumo_simulation/run_day.py --hours 13,17 --seed 2
+    python3 sumo_simulation/run_day.py --escenario B_mamdani --day 2026-11-03
+    python3 sumo_simulation/run_day.py --escenario A --incidente carril_E --seed 2
+    python3 sumo_simulation/run_day.py --hours 13,17        # solo para pruebas por consola
 
 Variables de entorno:
     TRAFFIC_API_URL  destino del POST (por defecto http://localhost:8081/save); tambien --url
@@ -20,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
 from core_logic.demand import AVAILABLE_HOURS  # noqa: E402
+from incidents import INCIDENTS  # noqa: E402
 from run import run  # noqa: E402
 from tools.build_demand import build  # noqa: E402
 from scenarios import SCENARIOS  # noqa: E402
@@ -33,6 +35,7 @@ def main():
     ap.add_argument("--hours", default=",".join(str(h) for h in AVAILABLE_HOURS),
                     help="horas a simular, separadas por coma (por defecto las del aforo de CIEMSA)")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--incidente", default=None, choices=list(INCIDENTS), help="agregar un incidente")
     ap.add_argument("--url", default=block_stats.API_URL)
     a = ap.parse_args()
 
@@ -52,7 +55,7 @@ def main():
                 continue
             config.ROUTES_FILE = routes               # run.sumo_cmd la lee en cada llamada
             print(f"[{a.day}] hora {hour:02d}:00 ...")
-            run(a.escenario, a.seed, stats=stats, day=a.day, hour=hour)
+            run(a.escenario, a.seed, stats=stats, day=a.day, hour=hour, incident=a.incidente)
     finally:
         config.ROUTES_FILE = original_routes
 
@@ -61,7 +64,7 @@ def main():
     if skipped:
         print(f"Horas omitidas por falta de datos: {skipped}")
 
-    rows = [{**s.row(), "scenario": a.escenario} for _, s in sorted(stats.items())]
+    rows = [{**s.row(), "scenario": a.escenario, "incident": a.incidente} for _, s in sorted(stats.items())]
     if block_stats.send_rows(rows, url=a.url):
         if not block_stats.DEBUG_PRINT:
             print(f"Enviadas {len(rows)} filas a {a.url}")

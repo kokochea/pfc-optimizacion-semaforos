@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -23,9 +22,12 @@ public class SimulationController {
     @Value("${simulation.dir}")
     private String simulationDir;
 
-    // Se puede sobreescribir en application.properties: simulation.scenarios=A,B,C
-    @Value("${simulation.scenarios:A,B,C}")
+    // Deben coincidir con las claves de SCENARIOS (scenarios.py) e INCIDENTS (incidents.py).
+    @Value("${simulation.scenarios}")
     private Set<String> allowedScenarios;
+
+    @Value("${simulation.incidents}")
+    private Set<String> allowedIncidents;
 
     @Value("${service-api-key}")
     private String serviceApiKey;
@@ -36,10 +38,13 @@ public class SimulationController {
     @PostMapping("/simulate")
     public ResponseEntity<Void> run(@RequestBody SimulateRequest req) throws IOException {
 
+        boolean hasIncident = req.getIncident() != null && !req.getIncident().isBlank();
+
         if (req.getScenario() == null
                 || req.getDay() == null
                 || !allowedScenarios.contains(req.getScenario())
-                || !validHours(req.getHours())) {
+                || (req.getSeed() != null && req.getSeed() < 0)
+                || (hasIncident && !allowedIncidents.contains(req.getIncident()))) {
             return ResponseEntity.badRequest().build();
         }
 
@@ -48,13 +53,13 @@ public class SimulationController {
                 "--escenario", req.getScenario(),
                 "--day", req.getDay().toString()));
 
-        if (req.getHours() != null && !req.getHours().isEmpty()) {
-            cmd.add("--hours");
-            cmd.add(req.getHours().stream().map(String::valueOf).collect(Collectors.joining(",")));
-        }
         if (req.getSeed() != null) {
             cmd.add("--seed");
             cmd.add(req.getSeed().toString());
+        }
+        if (hasIncident) {
+            cmd.add("--incidente");
+            cmd.add(req.getIncident());
         }
 
         File dir = new File(simulationDir).getCanonicalFile();
@@ -68,9 +73,5 @@ public class SimulationController {
         pb.start();
 
         return ResponseEntity.accepted().build();
-    }
-
-    private static boolean validHours(List<Integer> hours) {
-        return hours == null || hours.stream().allMatch(h -> h != null && h >= 0 && h <= 23);
     }
 }

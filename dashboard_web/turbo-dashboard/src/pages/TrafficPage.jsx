@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import { fetchTraffic, fetchSources } from "../api/traffic";
 import { Button, DataCard, TrafficSignal } from "../components";
 
@@ -31,6 +32,8 @@ const fieldControl =
 const toRows = (data) => Object.values(data ?? {}).flat();
 
 export default function TrafficPage() {
+  const navigate = useNavigate();
+
   // results[tableId] = { status: "loading" | "done" | "error", rows, error }
   const [results, setResults] = useState({});
   const [loading, setLoading] = useState(false);
@@ -151,6 +154,8 @@ export default function TrafficPage() {
           <Button onClick={handleLoad} disabled={!canLoad}>
             {loading ? "Loading…" : hasStarted ? "Reload tables" : "Load tables"}
           </Button>
+
+          <Button onClick={() => navigate("/simulation")}>Run simulation</Button>
         </div>
 
         {sources.status === "error" && (

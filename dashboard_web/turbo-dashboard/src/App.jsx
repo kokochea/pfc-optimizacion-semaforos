@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router";
 import LoginPage from "./pages/LoginPage";
+import SimulationPage from "./pages/SimulationPage";
 import TrafficPage from "./pages/TrafficPage";
 
 // Only shows its children when logged in, otherwise sends you to /login.
@@ -28,8 +29,15 @@ export default function App() {
           </RequireAuth>
         }
       />
+      <Route
+        path="/simulation"
+        element={
+          <RequireAuth session={session}>
+            <SimulationPage />
+          </RequireAuth>
+        }
+      />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
 }
-
