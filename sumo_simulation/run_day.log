@@ -1,15 +1,33 @@
-[2026-12-15] hora 08:00 omitida: No hay datos para la hora 8. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 13:00 omitida: No hay datos para la hora 13. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 17:00 omitida: No hay datos para la hora 17. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 22:00 omitida: No hay datos para la hora 22. Horas disponibles: (8, 13, 17, 22).
-Ninguna hora tuvo datos; no se envia nada.
-[2026-12-15] hora 08:00 omitida: No hay datos para la hora 8. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 13:00 omitida: No hay datos para la hora 13. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 17:00 omitida: No hay datos para la hora 17. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 22:00 omitida: No hay datos para la hora 22. Horas disponibles: (8, 13, 17, 22).
-Ninguna hora tuvo datos; no se envia nada.
-[2026-12-15] hora 08:00 omitida: No hay datos para la hora 8. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 13:00 omitida: No hay datos para la hora 13. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 17:00 omitida: No hay datos para la hora 17. Horas disponibles: (8, 13, 17, 22).
-[2026-12-15] hora 22:00 omitida: No hay datos para la hora 22. Horas disponibles: (8, 13, 17, 22).
-Ninguna hora tuvo datos; no se envia nada.
+[run_day] script iniciado (python 3.14.10, /home/mauro/Documents/pfc-optimizacion-semaforos/sumo_simulation/.venv/bin/python)
+[run_day] args: escenario=A day=2026-12-19 seed=1 incidente=None hours=8,13,17,22
+[run_day] cwd=/home/mauro/Documents/pfc-optimizacion-semaforos/sumo_simulation | url=http://localhost:8081/data/save | SERVICE_API_KEY definida: True | DEBUG_PRINT=False
+output/routes_h08.rou.xml generado para 8:00-9:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 279, 2: 639, 3: 36, 4: 14, 5: 1356, 6: 86, 7: 58, 8: 74, 9: 262, 10: 33, 11: 46, 12: 6} | total: 2889 | PHF interseccion: 0.906
+[2026-12-19] hora 08:00 ...
+output/routes_h13.rou.xml generado para 13:00-14:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 291, 2: 1070, 3: 23, 4: 38, 5: 1355, 6: 96, 7: 99, 8: 64, 9: 379, 10: 22, 11: 54, 12: 9} | total: 3500 | PHF interseccion: 0.971
+[2026-12-19] hora 13:00 ...
+output/routes_h17.rou.xml generado para 17:00-18:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 437, 2: 2068, 3: 97, 4: 44, 5: 1577, 6: 188, 7: 114, 8: 84, 9: 374, 10: 67, 11: 192, 12: 9} | total: 5251 | PHF interseccion: 0.985
+[2026-12-19] hora 17:00 ...
+output/routes_h22.rou.xml generado para 22:00-23:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 182, 2: 1001, 3: 42, 4: 19, 5: 490, 6: 57, 7: 61, 8: 33, 9: 76, 10: 6, 11: 22, 12: 1} | total: 1990 | PHF interseccion: 0.882
+[2026-12-19] hora 22:00 ...
+[send_rows] intento 1/3 fallo: 400 Client Error:  for url: http://localhost:8081/data/save
+No se pudo enviar; guardadas en /home/mauro/Documents/pfc-optimizacion-semaforos/sumo_simulation/output/unsent_rows.json
+[run_day] script iniciado (python 3.14.10, /home/mauro/Documents/pfc-optimizacion-semaforos/sumo_simulation/.venv/bin/python)
+[run_day] args: escenario=A day=2026-12-19 seed=1 incidente=None hours=8,13,17,22
+[run_day] cwd=/home/mauro/Documents/pfc-optimizacion-semaforos/sumo_simulation | url=http://localhost:8081/data/save | SERVICE_API_KEY definida: True | DEBUG_PRINT=False
+output/routes_h08.rou.xml generado para 8:00-9:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 279, 2: 639, 3: 36, 4: 14, 5: 1356, 6: 86, 7: 58, 8: 74, 9: 262, 10: 33, 11: 46, 12: 6} | total: 2889 | PHF interseccion: 0.906
+[2026-12-19] hora 08:00 ...
+output/routes_h13.rou.xml generado para 13:00-14:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 291, 2: 1070, 3: 23, 4: 38, 5: 1355, 6: 96, 7: 99, 8: 64, 9: 379, 10: 22, 11: 54, 12: 9} | total: 3500 | PHF interseccion: 0.971
+[2026-12-19] hora 13:00 ...
+output/routes_h17.rou.xml generado para 17:00-18:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 437, 2: 2068, 3: 97, 4: 44, 5: 1577, 6: 188, 7: 114, 8: 84, 9: 374, 10: 67, 11: 192, 12: 9} | total: 5251 | PHF interseccion: 0.985
+[2026-12-19] hora 17:00 ...
+output/routes_h22.rou.xml generado para 22:00-23:00 (Poisson, calentamiento 900 s)
+veh/h por maniobra: {1: 182, 2: 1001, 3: 42, 4: 19, 5: 490, 6: 57, 7: 61, 8: 33, 9: 76, 10: 6, 11: 22, 12: 1} | total: 1990 | PHF interseccion: 0.882
+[2026-12-19] hora 22:00 ...
+Enviadas 4 filas a http://localhost:8081/data/save

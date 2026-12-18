@@ -1,9 +1,13 @@
 import { formatCell, getColumns, isNumeric, labelFor } from "../lib/tableUtils";
 
+// Columns that are never shown: date and source are already visible in the
+// page controls, and `id` is only used as the React key.
+const HIDDEN_COLUMNS = ["id", "recordDate", "source"];
+
 // `rows` are the rows to show. `allRows` are all loaded rows, so the
 // columns stay the same when you switch days.
 export default function DataTable({ rows, allRows }) {
-  const columns = getColumns(allRows);
+  const columns = getColumns(allRows).filter((key) => !HIDDEN_COLUMNS.includes(key));
 
   return (
     <div className="max-h-[380px] overflow-auto rounded-xl border border-zinc-200">
@@ -17,7 +21,7 @@ export default function DataTable({ rows, allRows }) {
                   isNumeric(allRows, key) ? "text-right" : "text-left"
                 }`}
               >
-                {labelFor(key)}
+                {key === "hour" ? "Hora" : labelFor(key)}
               </th>
             ))}
           </tr>

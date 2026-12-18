@@ -7,7 +7,7 @@ import { Button, DataCard, TrafficSignal } from "../components";
 const TABLES = [
   {
     id: "traffic",
-    title: "Traffic data",
+    title: "Fuente a comparar 1",
     note: "Recorded at the intersection",
     load: fetchTraffic,
     bar: "bg-emerald-500",
@@ -15,7 +15,7 @@ const TABLES = [
   },
   {
     id: "simulated",
-    title: "Simulated traffic data",
+    title: "Fuente a comparar 2",
     note: "Output of the simulation",
     load: fetchTraffic,
     bar: "bg-amber-400",
@@ -29,7 +29,12 @@ const fieldControl =
 
 // The backend groups rows by source ({ "<source>": [rows] }). We ask for one source,
 // so flatten whatever comes back into a single list of rows (an array passes through as-is).
-const toRows = (data) => Object.values(data ?? {}).flat();
+// Each row is kept intact (DataTable uses `id` as the React key) and the hour is
+// exposed as its own first column, since it only lives inside `id`.
+const toRows = (data) =>
+  Object.values(data ?? {})
+    .flat()
+    .map((row) => ({ hour: row.hour ?? row.id?.hour, ...row }));
 
 export default function TrafficPage() {
   const navigate = useNavigate();
@@ -111,7 +116,7 @@ export default function TrafficPage() {
           <div>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Intersección Cno. Horneros x RIB</h1>
             <p className="mt-2 max-w-md text-zinc-300">
-              Comparación de simulación contra datos históricos
+              Comparación de simulaciones
             </p>
           </div>
           <TrafficSignal lit="green" />
@@ -121,7 +126,7 @@ export default function TrafficPage() {
       <main className="mx-auto -mt-8 max-w-4xl px-5 pb-16">
         <div className="flex flex-wrap items-end gap-4 rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
           <label className={fieldLabel}>
-            Date
+            Fecha
             <input
               type="date"
               value={pickedDay}
@@ -151,11 +156,19 @@ export default function TrafficPage() {
             </label>
           ))}
 
-          <Button onClick={handleLoad} disabled={!canLoad}>
-            {loading ? "Loading…" : hasStarted ? "Reload tables" : "Load tables"}
-          </Button>
+          <div className="ml-auto flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handleLoad}
+              disabled={!canLoad}
+              className="rounded-lg border border-zinc-300 bg-white px-4 py-2.5 font-semibold text-zinc-800 shadow-sm hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-zinc-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white"
+            >
+              {loading ? "Cargando..." : hasStarted ? "Recargar tablas" : "Cargar tablas"}
+            </button>
 
-          <Button onClick={() => navigate("/simulation")}>Run simulation</Button>
+            <Button onClick={() => navigate("/simulation")}>Correr simulación</Button>
+          </div>
+
         </div>
 
         {sources.status === "error" && (
@@ -164,7 +177,7 @@ export default function TrafficPage() {
 
         {!hasStarted && (
           <p className="mt-6 text-zinc-600">
-            Nothing loaded yet. Pick a date and a source, then select “Load tables”.
+            Nada cargado todavía. Elegir fecha, fuentes y apretar "Cargar tablas".
           </p>
         )}
 

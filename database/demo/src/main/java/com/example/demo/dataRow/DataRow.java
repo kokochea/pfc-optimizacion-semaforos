@@ -20,13 +20,13 @@ public class DataRow {
     private TimeSlotId id;
     
     private double avgWait;
+    private double avgDelay;
     private double volume;
 
-    private int cycleLen;
-    private int m1;
-    private int m2;
-    private int m3;
-    private int m4;
-    private int m0;
+    private double cycleLen;
+    private double m1;
+    private double m2;
+    private double m3;
+    private double m4;
 
 }

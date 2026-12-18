@@ -34,17 +34,25 @@ public class DataRowService {
         return drRepository.findDistinctSources();
     }
 
-    public DataRow dataSave(DataSaveRequest req) { // TODO: Ver si es necesario agregar algun checkeo extra
-        DataRow row = new DataRow();
-        row.setId(new TimeSlotId(req.getRecordDate(), req.getHour(), req.getSource().strip()));
-        row.setAvgWait(req.getAvgWait());
-        row.setVolume(req.getVolume());
-        row.setCycleLen(req.getCycleLen());
-        row.setM0(req.getM0());
-        row.setM1(req.getM1());
-        row.setM2(req.getM2());
-        row.setM3(req.getM3());
-        row.setM4(req.getM4());
-        return drRepository.save(row);
+    private DataRow toEntity(DataSaveRequest req) {
+    DataRow row = new DataRow();
+    row.setId(new TimeSlotId(req.getDay(), req.getHour(), req.getScenario().strip()));
+    row.setAvgWait(req.getAvg_wait_s());
+    row.setAvgDelay(req.getAvg_delay_s());
+    row.setVolume(req.getVehicles_per_hour());
+    row.setCycleLen(req.getAvg_cycle_s());
+    row.setM1(req.getGreen_s1_s());
+    row.setM2(req.getGreen_s2_s());
+    row.setM3(req.getGreen_s3_s());
+    row.setM4(req.getGreen_s4_s());
+    return row;
+    }
+
+    public DataRow dataSave(DataSaveRequest req) {
+        return drRepository.save(toEntity(req));
+    }
+
+    public List<DataRow> dataSaveAll(List<DataSaveRequest> reqs) {
+        return drRepository.saveAll(reqs.stream().map(this::toEntity).toList());
     }
 }

@@ -13,16 +13,17 @@ import lombok.Setter;
 @Setter
 public class DataSaveRequest {
 
-    private LocalDate recordDate;
+    private LocalDate day;
     private int hour;
-    private String source;
 
-    private double avgWait;
-    private double volume;
-    private int cycleLen;
-    private int m1;
-    private int m2;
-    private int m3;
-    private int m4;
-    private int m0;
+    private double vehicles_per_hour;
+    private double avg_cycle_s;
+    private double green_s1_s;
+    private double green_s2_s;
+    private double green_s3_s;
+    private double green_s4_s;
+    private double avg_wait_s;
+    private double avg_delay_s;
+    private String scenario;
+    
 }

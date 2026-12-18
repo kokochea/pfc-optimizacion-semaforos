@@ -104,7 +104,7 @@ def load_count(hour=13, xlsx=DEFAULT_XLSX):
         if r == 1 or not all(k in d for k in "EFG"):
             continue
         try:
-            h, mi, man = int(d["E"]), int(d["F"]), int(d["G"])
+            h, mi, man = int(float(d["E"])), int(float(d["F"])), int(float(d["G"]))
         except ValueError:
             continue
         if h != hour:

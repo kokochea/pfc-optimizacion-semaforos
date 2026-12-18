@@ -46,8 +46,8 @@ public class DataRowController {
         return ResponseEntity.ok(res);
     }
 
-    @PostMapping ("/save")
-    public ResponseEntity<DataRow> save(@RequestBody DataSaveRequest request) {
-        return ResponseEntity.ok(drService.dataSave(request));
+    @PostMapping("/save")
+    public ResponseEntity<List<DataRow>> save(@RequestBody List<DataSaveRequest> requests) {
+        return ResponseEntity.ok(drService.dataSaveAll(requests));
     }
 }

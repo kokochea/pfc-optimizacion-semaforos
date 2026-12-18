@@ -18,6 +18,9 @@ import json
 import os
 import sys
 
+sys.stdout.reconfigure(line_buffering=True)   # con stdout a un archivo, que el log se vea en vivo
+print(f"[run_day] script iniciado (python {sys.version.split()[0]}, {sys.executable})")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
 from core_logic.demand import AVAILABLE_HOURS  # noqa: E402
@@ -38,6 +41,11 @@ def main():
     ap.add_argument("--incidente", default=None, choices=list(INCIDENTS), help="agregar un incidente")
     ap.add_argument("--url", default=block_stats.API_URL)
     a = ap.parse_args()
+
+    print(f"[run_day] args: escenario={a.escenario} day={a.day} seed={a.seed} "
+          f"incidente={a.incidente} hours={a.hours}")
+    print(f"[run_day] cwd={os.getcwd()} | url={a.url} | "
+          f"SERVICE_API_KEY definida: {'SERVICE_API_KEY' in os.environ} | DEBUG_PRINT={block_stats.DEBUG_PRINT}")
 
     hours = [int(h) for h in a.hours.split(",")]
     stats = {}
