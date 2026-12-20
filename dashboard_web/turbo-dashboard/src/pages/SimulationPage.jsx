@@ -39,8 +39,8 @@ const SCENARIO_GROUPS = [
 const SCENARIOS = SCENARIO_GROUPS.flatMap((g) => g.items);
 
 const INCIDENTS = [
-  { value: "", label: "No incident" },
-  { value: "carril_E", label: "carril_E: stopped car in the right lane of the Ruta, from the east" },
+  { value: "", label: "Sin incidente" },
+  { value: "carril_E", label: "carril_E: auto detenido en el carril derecho de la Ruta, desde el este" },
 ];
 
 const SEEDS = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -71,7 +71,7 @@ export default function SimulationPage() {
       await runSimulation({ scenario, day, seed, incident });
       setStatus({ state: "sent" });
     } catch (err) {
-      setStatus({ state: "error", error: err.message || "Could not send the request." });
+      setStatus({ state: "error", error: err.message || "No se pudo enviar la solicitud." });
     }
   }
 
@@ -80,9 +80,9 @@ export default function SimulationPage() {
       <header className="bg-[#1d2227] pb-16 pt-10 text-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-6 px-5">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Run a simulation</h1>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Correr una simulación</h1>
             <p className="mt-2 max-w-md text-zinc-300">
-              Choose the parameters and launch the SUMO simulation
+              Elegí los parámetros y lanzá la simulación en SUMO
             </p>
           </div>
           <TrafficSignal lit="green" />
@@ -92,7 +92,7 @@ export default function SimulationPage() {
       <main className="mx-auto -mt-8 max-w-4xl px-5 pb-16">
         <div className="flex flex-wrap items-end gap-4 rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5">
           <label className={fieldLabel}>
-            Scenario
+            Escenario
             <select
               value={scenario}
               onChange={(e) => setScenario(e.target.value)}
@@ -111,7 +111,7 @@ export default function SimulationPage() {
           </label>
 
           <label className={fieldLabel}>
-            Incident
+            Incidente
             <select
               value={incident}
               onChange={(e) => setIncident(e.target.value)}
@@ -126,9 +126,10 @@ export default function SimulationPage() {
           </label>
 
           <label className={fieldLabel}>
-            Date
+            Fecha
             <input
               type="date"
+              lang="es"
               value={day}
               onChange={(e) => setDay(e.target.value)}
               className={fieldControl}
@@ -136,7 +137,7 @@ export default function SimulationPage() {
           </label>
 
           <label className={fieldLabel}>
-            Seed
+            Semilla
             <select
               value={seed}
               onChange={(e) => setSeed(Number(e.target.value))}
@@ -151,9 +152,9 @@ export default function SimulationPage() {
           </label>
 
           <Button onClick={handleRun} disabled={!canRun}>
-            {status.state === "sending" ? "Sending…" : "Run simulation"}
+            {status.state === "sending" ? "Enviando…" : "Correr simulación"}
           </Button>
-          <Button onClick={() => navigate("/traffic")}>Back</Button>
+          <Button onClick={() => navigate("/traffic")}>Volver</Button>
         </div>
 
         {selected && (
@@ -168,7 +169,7 @@ export default function SimulationPage() {
         )}
 
         {status.state === "sent" && (
-          <p className="mt-4 text-sm text-emerald-700">Simulation request sent.</p>
+          <p className="mt-4 text-sm text-emerald-700">Solicitud de simulación enviada.</p>
         )}
         {status.state === "error" && (
           <p className="mt-4 text-sm text-red-600">{status.error}</p>

@@ -13,7 +13,12 @@ export default function LoginPage({ onLogin }) {
 
   const busy = status === "loading" || status === "success";
   const signalColor = status === "loading" ? "amber" : status === "success" ? "green" : "red";
-  const buttonText = { idle: "Sign in", error: "Sign in", loading: "Signing in…", success: "Signed in" }[status];
+  const buttonText = {
+    idle: "Iniciar sesión",
+    error: "Iniciar sesión",
+    loading: "Iniciando sesión…",
+    success: "Sesión iniciada",
+  }[status];
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -28,7 +33,7 @@ export default function LoginPage({ onLogin }) {
       onLogin?.(data);
     } catch (err) {
       setStatus("error");
-      setError(err.message || "Something went wrong. Try again.");
+      setError(err.message || "Algo salió mal. Probá de nuevo.");
     }
   }
 
@@ -40,7 +45,7 @@ export default function LoginPage({ onLogin }) {
         <div className="mb-6 flex items-center gap-4 text-white">
           <TrafficSignal lit={signalColor} />
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">Monitor de transito</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Monitor de tránsito</h1>
             <p className="text-zinc-300"></p>
           </div>
         </div>
@@ -52,7 +57,7 @@ export default function LoginPage({ onLogin }) {
         >
           <div className="flex flex-col gap-5">
             <TextField
-              label="Email"
+              label="Correo electrónico"
               type="email"
               autoComplete="username"
               required
@@ -61,6 +66,7 @@ export default function LoginPage({ onLogin }) {
               disabled={busy}
             />
             <PasswordField
+              label="Contraseña"
               autoComplete="current-password"
               required
               value={password}

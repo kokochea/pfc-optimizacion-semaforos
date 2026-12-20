@@ -4,6 +4,21 @@ import { formatCell, getColumns, isNumeric, labelFor } from "../lib/tableUtils";
 // page controls, and `id` is only used as the React key.
 const HIDDEN_COLUMNS = ["id", "recordDate", "source"];
 
+// Spanish column titles, keyed by the English label that labelFor() produces.
+// Anything not listed here falls back to labelFor() as is.
+const LABELS_ES = {
+  Hour: "Hora",
+  "Avg wait": "Espera prom.",
+  "Avg delay": "Demora prom.",
+  Volume: "Volumen",
+  "Cycle len": "Largo de ciclo",
+};
+
+const headerLabel = (key) => {
+  const label = key === "hour" ? "Hour" : labelFor(key);
+  return LABELS_ES[label] ?? label;
+};
+
 // `rows` are the rows to show. `allRows` are all loaded rows, so the
 // columns stay the same when you switch days.
 export default function DataTable({ rows, allRows }) {
@@ -21,7 +36,7 @@ export default function DataTable({ rows, allRows }) {
                   isNumeric(allRows, key) ? "text-right" : "text-left"
                 }`}
               >
-                {key === "hour" ? "Hora" : labelFor(key)}
+                {headerLabel(key)}
               </th>
             ))}
           </tr>
